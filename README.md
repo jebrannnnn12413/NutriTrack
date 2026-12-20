@@ -4,6 +4,14 @@ A local Python food diary for logging packaged foods, building recipes from the 
 
 ![Dashboard showing fictional diary entries](docs/images/dashboard.png)
 
+## Git setup and updates
+
+Keep one checkout for everyday use. Clone your private repository once using Git for Windows. For an existing release folder, keep a backup and use the one-time connector if supplied. Stop the old server first. If using a fresh clone, copy your previous .env and data/nutritrack.db into their corresponding locations before first launch. Do not put credentials into a remote URL.
+
+For future updates close Studio, run **Update-NutriTrack.bat**, then restart your usual launcher. The updater runs from the existing Python environment. It fetches main, checks for local edits, backs up the SQLite database when an update is available and only applies a fast-forward. It refuses to overwrite ignored files. When Git prompts for access, sign in to the GitHub account that owns the private repository.
+
+The private .env, live database, backups, local environments and model weights are ignored. Keep personal exports and credentials outside tracked folders. Do not force-add ignored files. Keep an independent backup before changing computers. The repository contains source code and sample assets only.
+
 ## Try Studio 7
 
 1. Type **Aaj maine 2 roti, ek katori dal aur chai pi** into Overview. For voice entry select the microphone, choose English / Hinglish or Hindi, start listening and check the transcript. Speech recognition may use your browser provider's servers. You can always type.

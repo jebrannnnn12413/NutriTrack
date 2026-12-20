@@ -35,3 +35,23 @@ weights/
 .ruff_cache/
 
 dist/
+
+# Local account data and backups
+data/backups/
+data/exports/
+*.db-*
+*.sqlite-*
+*.sql
+*.bak
+*.log
+.env*
+!.env.example
+.envrc
+**/secrets.toml
+*.pem
+*.key
+*.pfx
+*.p12
+*.zip
+*.bundle
+plate-feedback.json
