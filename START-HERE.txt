@@ -1,0 +1,25 @@
+NutriTrack Studio 7.0
+
+1. Extract the entire ZIP to a new writable folder. Close any older server with Ctrl+C.
+2. Keep a backup of your old folder. To keep accounts and history, copy data/nutritrack.db into the new data folder before first launch. Copy .env next to studio.py to keep API settings. Leave old virtual environments behind.
+3. On Windows, double-click Start-Lite.bat for the quickest setup or Start-NutriTrack.bat for local photo recognition and semantic search. Keep the console open. The first installation needs internet and 64-bit Python. Python 3.12 is recommended.
+4. Open http://127.0.0.1:8501 if the browser does not open. Choose Explore demo for sample records or sign in to your personal account.
+
+Things to try in the Overview bar
+
+Aaj maine 2 roti, ek katori dal aur chai pi
+Repeat yesterday's lunch
+Compare paneer and dal
+Explain my charts
+Remember I like paneer
+Plan dinner tomorrow
+
+Review every portion before confirming. The camera icon opens the mixed-plate editor. Choose a food for each region you recognise and enter its weight. Local processing, manual editing and Google Gemini are separate options.
+
+Use Settings > Assistant connection to test Gemini. Choose Gemini in chat and check the provider on the reply. A saved key alone does not establish a working connection.
+
+Use Settings > Devices & offline in a personal account to save an encrypted diary copy. Offline access needs a separate passphrase and a supported browser on localhost or HTTPS. Reminders work while the app is open.
+
+Run Backup-NutriTrack.bat to save all local accounts. Store backups privately. To restore, stop the server, drag a trusted backup onto Restore-NutriTrack.bat and read the confirmation.
+
+See README.md for details. The docs folder includes the technical report, API guide and Gemini troubleshooting.

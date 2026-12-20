@@ -1,0 +1,21 @@
+NutriTrack Studio 7.0 - Using the assistant
+
+Open Settings, then Assistant connection and press Test Gemini. When the test succeeds, select Use Gemini in chat. You can also switch directly using the Gemini button at the bottom of the chat panel.
+Ask “Compare paneer and dal”. A response labelled Gemini and the configured model name means a model reply was used. The app calculates and displays nutrient values separately.
+
+WHAT THE LABELS MEAN
+Key found means the server can read a key. The separate connection test sends a short test request. Only the label on an individual answer confirms how that answer was produced.
+Local uses the diary, food catalogue and nutrition notes without calling Gemini.
+Gemini sends your question, recent Gemini turns, relevant nutrition notes and applicable food or diary data to Google. Selecting Gemini is optional. The selected mode survives a refresh in the same browser tab. On sign-out the app resets the mode. Previous local-only messages are excluded from Gemini history. Repeat a question after switching providers if needed.
+Deep search changes retrieval by adding MiniLM. It does not select the answer provider and is optional with either mode.
+Local fallback shows the reason if the model cannot be used. Check the displayed reason for quota, model, access, connection or answer validation problems. Sensitive medical questions may stay local.
+If an answer contains unsupported numbers, the app may make one extra generation request to ask for a qualitative explanation. Both requests can count towards usage. Numeric checks do not guarantee factual accuracy. Related reading indicates a matching note, while cited sources are notes referenced in the answer.
+
+TROUBLESHOOTING
+If Gemini is disabled, confirm the key is set in .env beside studio.py. The file must be named exactly .env. Check for an older GEMINI_API_KEY environment variable, which overrides the file. Restart the server after changing settings. Keep credentials private.
+If the model is unavailable, use a model enabled for your project in GEMINI_MODEL. If you reach quota, review your Google AI Studio limits or wait before trying again.
+
+MEAL IDEAS AND WEEKLY INSIGHTS
+These tools have their own controls. For recipes, tick Use Gemini for recipe ideas before selecting Find meals. For a weekly recap, log meals on three distinct days in a seven-day window and choose Ask Gemini on Progress. Python calculates calorie totals and prices. The Gemini badge appears only after the app accepts a generated result. A disabled control means no server key is available or a weekly recap lacks enough entries.
+
+The Plate scanner has its own provider selector. Selecting Gemini there uploads the photo to Google. Chat can send relevant saved preferences including routine when you choose Gemini. Meal-entry commands are handled on your server.

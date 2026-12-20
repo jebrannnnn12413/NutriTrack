@@ -1,0 +1,37 @@
+# secrets and private data - never commit these
+.env
+.streamlit/secrets.toml
+data/*.db
+data/*.sqlite
+data/*.csv
+data/settings.txt
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+.pytest_cache/
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+
+# search index built from the knowledge base (rebuilt automatically)
+data/kb_index/
+
+*.db*
+*.sqlite*
+.env.*
+!.env.example
+weights/
+*.safetensors
+*.bin
+
+!data/usda.csv
+.venv-nutritrack/
+
+.ruff_cache/
+
+dist/

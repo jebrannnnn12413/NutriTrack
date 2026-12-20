@@ -1,0 +1,626 @@
+.quick,
+.railTools,
+.settingsTools,
+.legend,
+.tick,
+.splitKcal {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.quick {
+  padding: 9px 12px 9px 20px;
+  border-radius: 20px;
+  border: 1px solid #cfe1d1;
+  background: linear-gradient(110deg, #e3fad7 0%, white 32%);
+  box-shadow: 0 5px 20px #1c5a4210;
+  margin: 0 0 var(--gap);
+}
+.quick > span {
+  color: #127451;
+  display: grid;
+  place-items: center;
+}
+.quick > span svg {
+  width: 22px;
+  height: 22px;
+}
+.quick input {
+  flex: 1;
+  background: transparent;
+  font-size: 15px;
+  border: 0;
+  padding-left: 4px;
+  letter-spacing: -0.02em;
+}
+.quick input::placeholder {
+  color: #536e63;
+}
+.quick .icon {
+  width: 39px;
+  height: 39px;
+  border-radius: 13px;
+  flex: none;
+}
+.quick .icon:not(.primary):hover {
+  background: #dff7c2;
+}
+.quick:focus-within {
+  border-color: #70ae93;
+  box-shadow: 0 0 0 3px #88b59e33;
+}
+.quick input:focus {
+  outline: none;
+}
+.railTools {
+  justify-content: space-between;
+}
+.railTools .icon {
+  color: var(--lime);
+}
+.rail nav button {
+  padding-top: 11px;
+  padding-bottom: 11px;
+}
+.rail nav small:nth-of-type(2) {
+  margin-top: 16px;
+}
+.railFoot {
+  padding-top: 14px;
+}
+.settingsTools {
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.settingsTools button {
+  font-size: 12px;
+  padding: 0 10px;
+}
+.settingsTools svg {
+  width: 15px;
+}
+.tick {
+  margin: 10px 0;
+  font-size: 12px;
+}
+.tick input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+  margin: 0;
+  flex: none;
+}
+.quickRow {
+  display: grid;
+  align-items: end;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr) 98px 34px;
+}
+.quickRow label {
+  margin: 4px 0;
+}
+.quickRow button {
+  margin-bottom: 8px;
+}
+.reviewRow {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+#bundle details + div {
+  margin-top: 8px;
+}
+.scanTabs {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.scanTabs button {
+  gap: 4px;
+  font-size: 12px;
+}
+.plateView {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 15px;
+}
+#plateFrame {
+  position: relative;
+  touch-action: none;
+  cursor: crosshair;
+  overflow: hidden;
+  border-radius: 14px;
+}
+#platePhoto {
+  width: 100%;
+  display: block;
+  pointer-events: none;
+}
+.mark {
+  position: absolute;
+  border: 2px solid #cbfa65;
+  box-shadow: 0 0 0 1px #14393066;
+  pointer-events: none;
+  border-radius: 9px;
+}
+.mark b {
+  display: inline-grid;
+  place-items: center;
+  color: #163926;
+  background: #cbfa65;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+}
+.mark:nth-child(odd) {
+  border-color: #72e8ff;
+}
+.mark:nth-child(odd) b {
+  background: #72e8ff;
+}
+#regions {
+  overflow: auto;
+  max-height: 340px;
+}
+.region {
+  padding: 0 5px 13px;
+  border-bottom: 1px solid var(--line);
+}
+.region label {
+  margin-top: 8px;
+}
+.labGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.labGrid h2 {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.labGrid article {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.labGrid .adaptive {
+  background: linear-gradient(145deg, #153d30, #204d41);
+  color: white;
+}
+.adaptive small,
+.adaptive .link {
+  color: #c0e1d5;
+}
+.adaptive .link:hover {
+  color: #123e32;
+}
+.adaptive h3 {
+  font-size: 28px;
+  margin: 15px 0 8px;
+  color: var(--lime);
+}
+.adaptive p,
+.labGrid p {
+  line-height: 1.5;
+  margin: 8px 0;
+}
+.labNote {
+  display: block;
+  margin: 13px 0 20px;
+}
+.heat {
+  display: grid;
+  grid-template: repeat(7, 1fr) / repeat(13, 1fr);
+  grid-auto-flow: column;
+  gap: 5px;
+  margin: 17px 0;
+}
+.heat button {
+  padding: 0;
+  width: 100%;
+  height: 19px;
+  min-height: 0;
+  border-radius: 5px;
+}
+.heat button:hover {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.level0 {
+  background: #edf1eb;
+}
+.level1 {
+  background: #c6efa2;
+}
+.level2 {
+  background: #74d499;
+}
+.level3 {
+  background: #13825f;
+}
+.level4 {
+  background: #ffa46a;
+}
+.legend {
+  font-size: 11px;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.legend i {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+}
+.meterRow {
+  display: grid;
+  grid-template-columns: 75px 1fr 40px;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  margin: 17px 0;
+}
+.meterRow span,
+.meterRow i {
+  height: 10px;
+  border-radius: 10px;
+  background: #e6efe9;
+  display: block;
+}
+.meterRow i {
+  background: #38aa81;
+}
+.meterRow:nth-of-type(2) i {
+  background: #9676ef;
+}
+.meterRow:nth-of-type(3) i {
+  background: #fc9f4f;
+}
+.splitKcal {
+  padding: 11px;
+  background: #f0f6e8;
+  border-radius: 12px;
+  font-size: 12px;
+  flex-wrap: wrap;
+}
+.radar {
+  height: 205px;
+}
+.compareSelect {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin: 12px 0;
+}
+#vs .outline {
+  margin: 4px;
+  padding: 4px 10px;
+}
+#vs table th {
+  white-space: normal;
+}
+.offline {
+  max-width: 540px;
+  margin: 6vh auto;
+}
+.offline p {
+  margin: 12px 0;
+}
+@media screen and (max-height: 825px) {
+  .rail nav button {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  .rail nav {
+    gap: 3px;
+  }
+  .rail nav small {
+    margin-bottom: 6px;
+  }
+  .streak {
+    margin-bottom: 7px;
+    padding: 10px;
+  }
+  .person {
+    padding-top: 9px;
+  }
+}
+@media (max-width: 950px) {
+  .labGrid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .quick {
+    padding: 6px 8px;
+    gap: 5px;
+    border-radius: 15px;
+  }
+  .quick input {
+    font-size: 13px;
+    padding: 0;
+    height: 38px;
+  }
+  .quick .icon {
+    width: 31px;
+    height: 32px;
+    min-height: 32px;
+    border-radius: 10px;
+  }
+  .quick span {
+    display: none;
+  }
+  .plateView,
+  .compareSelect {
+    grid-template-columns: 1fr;
+  }
+  .scanTabs button {
+    flex-direction: column;
+    font-size: 11px;
+  }
+  .quickRow {
+    grid-template-columns: minmax(0, 1fr) 73px 27px;
+    gap: 5px;
+  }
+  .quickRow input,
+  .quickRow select {
+    padding: 8px;
+  }
+  .quickRow .icon {
+    width: 28px;
+  }
+  .labGrid .entry {
+    flex-wrap: wrap;
+  }
+  .labGrid .card {
+    padding: 17px;
+  }
+  .heat {
+    gap: 3px;
+  }
+  .heat button {
+    height: 16px;
+  }
+  .settingsTools button {
+    min-height: 35px;
+    font-size: 11px;
+    padding: 5px;
+  }
+}
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --wash: #0b1916;
+    --line: #31473e;
+    --ink: #ecf6ef;
+    --muted: #b3c7be;
+    --accent: #9be2bd;
+    background: var(--wash);
+    color: var(--ink);
+  }
+  [data-theme="dark"]
+    :is(
+      .card,
+      dialog,
+      .signin,
+      #chat,
+      .datebar,
+      .outline,
+      .drop,
+      .region,
+      .assistant,
+      .choice,
+      .recap,
+      #question,
+      .chatHeader,
+      .chatModes,
+      .providerTabs,
+      .quick,
+      .blank
+    ) {
+    background: #162d26;
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  [data-theme="dark"]
+    :is(
+      input,
+      select,
+      textarea,
+      .hint,
+      .portionStats,
+      .emptyDate,
+      .splitKcal,
+      .quickLinks button,
+      .scanTabs,
+      .sourceTag,
+      .scoreRow .card,
+      .ideaHero,
+      #foodForm pre,
+      .providerTabs button
+    ) {
+    color: #ecf6ee !important;
+    background: #233f34 !important;
+    border-color: #385848 !important;
+  }
+  [data-theme="dark"]
+    :is(
+      .link,
+      a,
+      .quick > span,
+      .meterRow,
+      .labGrid h2,
+      .headline p,
+      .meal .icon,
+      .quick input::placeholder,
+      .recap small,
+      .recap summary,
+      .dayReview span,
+      .meal .link,
+      .quickLinks button,
+      .ideaHero small,
+      .card small,
+      .card h2,
+      .card h3,
+      .card b,
+      .card strong,
+      .scoreRow span,
+      .avg,
+      .gauge b,
+      .mobileTop .logo,
+      .icon,
+      .scanTabs button,
+      th,
+      td
+    ) {
+    color: #dcf1e7;
+  }
+  [data-theme="dark"]
+    :is(
+      .daily,
+      .waterPanel,
+      .daily b,
+      .waterPanel h2,
+      .waterPanel .icon,
+      .waterPanel small,
+      .daily h2,
+      .daily strong,
+      .waterPanel strong,
+      .daily small,
+      .daily .icon,
+      .pill,
+      .pill svg,
+      .logo span,
+      .goals,
+      .chip
+    ) {
+    color: #12362b;
+  }
+  [data-theme="dark"] :is(.link, .outline, .icon):hover {
+    background: #28483c;
+    color: white;
+  }
+  [data-theme="dark"] .quick input {
+    background: transparent !important;
+  }
+  [data-theme="dark"] .primary,
+  [data-theme="dark"] .providerTabs button[aria-pressed="true"] {
+    background: var(--lime) !important;
+    color: #142d23 !important;
+  }
+  [data-theme="dark"] .level0 {
+    background: #29443c;
+  }
+  [data-theme="dark"] .scanTabs .active {
+    background: #54836a;
+  }
+  [data-theme="dark"] .streak .yes svg {
+    color: #173529;
+  }
+  [data-theme="dark"] .adaptive h3 {
+    color: var(--lime);
+  }
+}
+@media print {
+  .quick,
+  .labNote + div button:not([data-jump]),
+  .railTools {
+    display: none !important;
+  }
+  #page:has(#findings):before {
+    content: "NutriTrack   /   Monthly insights";
+    font-weight: 800;
+    font-size: 16px;
+  }
+  #findings .card {
+    padding: 12px;
+    break-inside: avoid;
+  }
+  #findings .card h2 {
+    font-size: 15px;
+  }
+  .labGrid {
+    gap: 10px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .labGrid .adaptive {
+    background: #eef6e7;
+    color: #14382a;
+  }
+  .adaptive small,
+  .adaptive h3 {
+    color: #14382a;
+  }
+  .heat {
+    gap: 3px;
+  }
+  .heat button[data-jump] {
+    display: block !important;
+    height: 11px;
+  }
+  .radar {
+    height: 155px;
+  }
+  .radar canvas {
+    width: 100% !important;
+    height: 100% !important;
+  }
+  #findings {
+    font-size: 11px;
+  }
+  .labNote {
+    margin: 7px 0;
+  }
+  .meterRow {
+    margin: 9px 0;
+  }
+}
+.proteinDays {
+  height: 44px;
+  display: flex;
+  align-items: stretch;
+  gap: 5px;
+  margin: 22px 0 6px;
+  position: relative;
+}
+.proteinDays:after {
+  content: "";
+  position: absolute;
+  top: 20%;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed #86a297;
+  pointer-events: none;
+}
+.proteinDays div {
+  display: flex;
+  align-items: end;
+  flex: 1;
+  background: #7ba9981a;
+  border-radius: 4px;
+}
+.proteinDays i {
+  width: 100%;
+  background: #92b6a9;
+  border-radius: 4px;
+}
+.proteinDays .met {
+  background: #158960;
+}
+@media screen {
+  .labGrid .adaptive p {
+    color: #e4f5ee;
+  }
+  [data-theme="dark"] .quick input::placeholder {
+    color: #bad2c4;
+    opacity: 1;
+  }
+  [data-theme="dark"] .quick .icon:not(.primary):hover {
+    background: #35584b;
+  }
+}
+@media print {
+  .proteinDays {
+    height: 26px;
+    margin: 10px 0 4px;
+  }
+  .labGrid .adaptive p {
+    color: #14382a;
+  }
+}

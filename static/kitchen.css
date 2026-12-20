@@ -1,0 +1,275 @@
+.scanTabs,
+.controls,
+.pantryList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.scanTabs {
+  background: #f0f3ee;
+  border-radius: 14px;
+  padding: 5px;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+.scanTabs button {
+  font-size: 13px;
+  padding: 10px 3px;
+  gap: 6px;
+  color: #40584e;
+  border-radius: 10px;
+}
+.scanTabs .active {
+  background: #164538;
+  color: white;
+}
+.scanTabs svg {
+  width: 17px;
+  height: 17px;
+}
+#packPreview,
+#liveVideo {
+  display: block;
+  margin: 14px auto;
+  max-height: 185px;
+  max-width: 100%;
+  border-radius: 12px;
+}
+#liveVideo {
+  max-height: 245px;
+}
+#builder textarea,
+#labelForm textarea,
+#foodForm pre {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font:
+    500 14px/1.45 Jakarta,
+    sans-serif;
+  color: var(--ink);
+  padding: 12px;
+  margin: 10px 0 0;
+  resize: vertical;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#product,
+#reading,
+#error {
+  overflow-wrap: anywhere;
+}
+#product small,
+#reading {
+  font-size: 12px;
+  line-height: 1.55;
+}
+#product small {
+  margin-top: 10px;
+}
+#reading:empty {
+  display: none;
+}
+.ideaHero,
+.sourceTag,
+.recapActions,
+.cloudCheck,
+.ingredientPrice,
+.ingredientPrice label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ideaHero {
+  padding: 18px 20px;
+  border-radius: 17px;
+  background: linear-gradient(120deg, #e2fab4, #f2f8dc);
+}
+.ideaHero span {
+  border-radius: 50%;
+  background: #113b2e;
+  color: #ddf7ae;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.ideaHero svg {
+  width: 23px;
+  height: 23px;
+}
+.ideaHero small,
+.recap small {
+  color: #446054;
+}
+#stock {
+  border: 1px solid var(--line);
+  padding: 0 15px;
+  border-radius: 14px;
+  margin: 4px 0 10px;
+}
+#counter {
+  float: right;
+  color: #23634c;
+  font-size: 12px;
+}
+.pantryList {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+  max-height: 265px;
+  overflow: auto;
+  margin: 12px 0;
+}
+.ingredientPrice {
+  justify-content: space-between;
+  border-top: 1px solid #e6eee6;
+  min-height: 52px;
+  padding: 6px 4px 6px 0;
+}
+.ingredientPrice label {
+  margin: 0;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  font-weight: 550;
+}
+.ingredientPrice input[type="number"] {
+  height: 34px;
+  padding: 5px;
+  width: 70px;
+  flex: none;
+  font-size: 13px;
+}
+.ingredientPrice input:disabled {
+  opacity: 0.45;
+}
+#compose input[type="checkbox"] {
+  accent-color: var(--accent);
+  height: 17px;
+  width: 17px;
+  flex: none;
+  margin: 0;
+}
+.cloudCheck {
+  margin: 18px 0 5px;
+}
+#matches:not(:empty) {
+  margin: 20px 0 0;
+  scroll-margin: 18px;
+}
+.choice {
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: 16px 18px;
+  margin: 12px 0 0;
+  overflow-wrap: anywhere;
+}
+.choice:first-of-type {
+  background: #f4faea;
+  border-color: #d0e2b9;
+}
+.choice h3 {
+  font-size: 17px;
+}
+.choice p {
+  font-size: 13px;
+  line-height: 1.55;
+}
+.choice .row:last-child {
+  font-size: 13px;
+}
+.choice button {
+  font-size: 13px;
+  min-height: 36px;
+}
+.recap {
+  background: linear-gradient(118deg, #eff8e1, #fff);
+  padding: 20px 25px;
+}
+.recap p {
+  margin: 10px 0 0;
+  line-height: 1.55;
+}
+.recapActions {
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 15px;
+}
+.recapActions details {
+  border: 0;
+  margin: 0;
+  max-width: 100%;
+}
+.recapActions details p {
+  margin: 0 0 9px;
+  font-size: 13px;
+}
+.recapActions summary {
+  font-size: 13px;
+  color: #1b6245;
+}
+.recapActions button {
+  font-size: 13px;
+  min-height: 35px;
+  flex: none;
+}
+.recap .row {
+  flex-wrap: wrap;
+}
+.sourceTag {
+  display: inline-flex;
+  font-size: 12px;
+  font-weight: 650;
+  color: #164538;
+  background: #e1f1d2;
+  border-radius: 20px;
+  gap: 6px;
+  padding: 6px 11px;
+  overflow-wrap: anywhere;
+}
+.sourceTag svg {
+  width: 15px;
+  height: 15px;
+}
+@media (max-width: 780px) {
+  .pantryList {
+    grid-template-columns: 1fr;
+  }
+  .controls {
+    grid-template-columns: 1fr 1fr;
+  }
+  .controls label {
+    margin-bottom: 0;
+  }
+  .controls label:last-child {
+    grid-column: 1/-1;
+    margin: 0 0 12px;
+  }
+  .choice .row,
+  .recapActions,
+  .headline .actions {
+    flex-wrap: wrap;
+  }
+  .recapActions {
+    gap: 2px;
+  }
+  .recap h2 {
+    font-size: 16px;
+  }
+  .recap .row {
+    gap: 8px;
+  }
+  .scanTabs button {
+    font-size: 12px;
+    gap: 3px;
+  }
+  .scanTabs svg {
+    width: 15px;
+  }
+}
+@media print {
+  #weekReview {
+    display: none;
+  }
+}

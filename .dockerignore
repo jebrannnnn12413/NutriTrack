@@ -1,0 +1,17 @@
+*
+!requirements*.txt
+!ai/*.py
+!database/*.py
+!ml/*.py
+!modules/*.py
+!recommendations/*.py
+!services/*.py
+!vision/*.py
+!data/nutrition_knowledge/*.md
+
+!static/**
+!studio.py
+!data/guide.json
+!data/usda.csv
+
+!scripts/diary_backup.py

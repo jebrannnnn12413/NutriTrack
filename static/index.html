@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>NutriTrack · Nutrition studio</title>
+    <link rel="stylesheet" href="/static/studio.css?v=70" />
+    <link rel="stylesheet" href="/static/theme.css?v=70" />
+    <link rel="stylesheet" href="/static/kitchen.css?v=70" />
+    <meta name="theme-color" content="#123e32" />
+    <link rel="manifest" href="/static/manifest.webmanifest" />
+    <link rel="icon" href="/static/icon192.png" />
+    <link rel="apple-touch-icon" href="/static/icon192.png" />
+    <link rel="stylesheet" href="/static/plus.css?v=70" />
+    <script defer src="/static/icons.js"></script>
+    <script defer src="/static/chart.js"></script>
+    <script defer src="/static/app.js?v=70"></script>
+    <script defer src="/static/dashboard.js?v=70"></script>
+    <script defer src="/static/planner.js?v=70"></script>
+    <script defer src="/static/forms.js?v=70"></script>
+    <script defer src="/static/ocr/tesseract.min.js"></script>
+    <script defer src="/static/scanner.js?v=70"></script>
+    <script defer src="/static/kitchen.js?v=70"></script>
+    <script defer src="/static/quick.js?v=70"></script>
+    <script defer src="/static/lab.js?v=70"></script>
+    <script defer src="/static/plate.js?v=70"></script>
+    <script defer src="/static/device.js?v=70"></script>
+  </head>
+  <body>
+    <main id="account"></main>
+    <div id="workspace" hidden>
+      <header id="bar"></header>
+      <main class="shell" id="page"></main>
+      <button
+        id="bubble"
+        aria-label="Open nutrition assistant"
+        title="Ask Nutri"
+        data-action="chat"
+      >
+        <i data-lucide="message-circle"></i><i data-lucide="sparkles"></i>
+      </button>
+      <aside id="chat" hidden aria-label="Nutrition assistant">
+        <div class="chatHeader">
+          <div class="bot"><i data-lucide="sparkles"></i></div>
+          <div><b>Ask Nutri</b><small id="sourceMode"></small></div>
+          <button
+            class="icon"
+            data-action="clear"
+            title="Clear history"
+            aria-label="Clear history"
+          >
+            <i data-lucide="rotate-ccw"></i></button
+          ><button class="icon" data-action="chat" aria-label="Close chat">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div id="messages" aria-live="polite"></div>
+        <div id="chatTools"></div>
+        <form id="question">
+          <textarea
+            rows="1"
+            maxlength="800"
+            aria-label="Ask a question"
+            placeholder="Ask about food or your log…"
+          ></textarea
+          ><button class="primary icon" aria-label="Send question">
+            <i data-lucide="arrow-up"></i>
+          </button>
+        </form>
+      </aside>
+    </div>
+    <dialog id="modal"></dialog>
+    <div id="notice" hidden role="status"></div>
+  </body>
+</html>
