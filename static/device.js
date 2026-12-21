@@ -12,7 +12,16 @@ window.addEventListener("beforeinstallprompt", (e) => {
 });
 if ("serviceWorker" in navigator)
   navigator.serviceWorker
-    .register("/sw.js")
+    .register("/sw.js", { updateViaCache: "none" })
+    .then((reg) => {
+      if (!navigator.serviceWorker.controller) return;
+      navigator.serviceWorker.addEventListener(
+        "controllerchange",
+        () => notify("New version ready. Refresh after saving your changes."),
+        { once: true },
+      );
+      reg.update().catch(() => {});
+    })
     .catch(() =>
       notify("Offline support unavailable. Use localhost or HTTPS."),
     );

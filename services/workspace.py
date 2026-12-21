@@ -66,7 +66,10 @@ def submit():
         raise ValueError("Choose an image up to 10 MB.")
     feedback = personal.load(g.uid)["feedback"]
     foods = models.load_foods(g.uid)
-    cloud = request.form.get("provider") == "gemini"
+    provider = request.form.get("provider")
+    detector = provider if provider in ("indian", "gemini") else "local"
+    if detector == "gemini" and request.form.get("intent") == "fridge":
+        detector = "fridge"
     with guard:
         for key, (_, started, future) in list(jobs.items()):
             if future.done() and monotonic() - started > 300:
@@ -77,7 +80,7 @@ def submit():
         ):
             return jsonify(error="The scanner is busy. Try again shortly."), 429
         key = uuid4().hex
-        jobs[key] = (g.uid, monotonic(), pool.submit(plate.identify, raw, cloud, foods, feedback))
+        jobs[key] = (g.uid, monotonic(), pool.submit(plate.identify, raw, detector, foods, feedback))
     return jsonify(job=key), 202
 
 

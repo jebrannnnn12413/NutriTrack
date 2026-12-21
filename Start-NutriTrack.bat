@@ -38,17 +38,17 @@ if errorlevel 1 goto badenv
 set "EXE=%ENV_DIR%\Scripts\python.exe"
 "%EXE%" -I -c "import sys; print('Using Python', sys.version.split()[0], 'at', sys.executable)"
 if errorlevel 1 goto badenv
-if exist "%ENV_DIR%\nutritrack-studio-v5-ready" goto launch
-if defined NT_CORE_ONLY if exist "%ENV_DIR%\nutritrack-core-v5-ready" goto launch
+if exist "%ENV_DIR%\nutritrack-studio-v8-ready" goto launch
+if defined NT_CORE_ONLY if exist "%ENV_DIR%\nutritrack-core-v8-ready" goto launch
 echo Installing the tracker. The first setup needs an internet connection.
 "%EXE%" -m pip install -r requirements.txt
 if errorlevel 1 goto packages
-echo installed>"%ENV_DIR%\nutritrack-core-v5-ready"
+echo installed>"%ENV_DIR%\nutritrack-core-v8-ready"
 if defined NT_CORE_ONLY goto launch
 echo Installing image recognition and semantic search. This may take several minutes.
 "%EXE%" -m pip install -r requirements-full.txt
 if errorlevel 1 goto core
-echo installed>"%ENV_DIR%\nutritrack-studio-v5-ready"
+echo installed>"%ENV_DIR%\nutritrack-studio-v8-ready"
 goto launch
 
 :core

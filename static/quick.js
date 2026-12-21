@@ -10,6 +10,15 @@ function command(raw, fromBar = false) {
     fn();
     return true;
   };
+  if (
+    /^(change|update|edit|correct|replace) .*?(lunch|dinner|snack|breakfast|nashta|raat)/i.test(
+      q,
+    )
+  )
+    return run(() => reviseMeal(q));
+  if (/^(plan (my |the )?(week|meals|day)|build a menu|budget plan)/i.test(q))
+    return run(planner8);
+  if (/^(scan|read|compare) (a |the )?menu/i.test(q)) return run(dining8);
   if (/^\/?(my )?(memory|preferences|remember|forget)\b/i.test(q))
     return run(() => memoryForm(q));
   if (

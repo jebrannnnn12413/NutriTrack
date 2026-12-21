@@ -6,6 +6,7 @@ import os
 import secrets
 import webbrowser
 from datetime import date, datetime, timedelta
+from functools import lru_cache
 from pathlib import Path
 from threading import Timer
 from time import monotonic
@@ -17,13 +18,14 @@ from ai import coach, nutrition_tools
 from ai.config import get_secret
 from ai.llm_client import LLMError, create_llm_client
 from ai.search import note_count
-from database import auth, db, models, personal, planning
+from database import auth, db, models, personal, planning, recovery
 from ml.calorie_prediction import run_pipeline
 from modules import analytics, csv_io, insights
 from modules import calculations as calc
 from recommendations import meals, nutrition_targets, recommendation_engine, weekly
 from services import catalog, labels, packages
 from services import nutrition_api as usda
+from services.studio8 import blueprint
 from services.workspace import PRICES, routes
 from vision import scanner
 from vision.food_recognition import PhotoError
@@ -31,6 +33,7 @@ from vision.food_recognition import PhotoError
 ROOT = Path(__file__).resolve().parent
 app = Flask(__name__)
 app.register_blueprint(routes)
+app.register_blueprint(blueprint)
 app.config.update(
     SECRET_KEY=os.getenv("NUTRITRACK_SECRET") or secrets.token_hex(32),
     MAX_CONTENT_LENGTH=11 * 1024 * 1024,
@@ -83,6 +86,9 @@ def authorize():
     if request.endpoint in ("access", "logout"):
         return
     g.uid = session.get("uid")
+    if g.uid and session.get("generation", 0) != recovery.generation(g.uid):
+        session.clear()
+        g.uid = None
     if not g.uid or not models.get_user(g.uid):
         if request.endpoint == "state":
             return jsonify(signed_out=True)
@@ -114,9 +120,22 @@ def privacy(response):
     return response
 
 
+@lru_cache(maxsize=1)
+def _worker_code():
+    import hashlib
+
+    folder = ROOT / "static"
+    worker = (folder / "sw.js").read_text(encoding="utf-8")
+    stamp = hashlib.sha256()
+    for filename in sorted(folder.glob("*")):
+        if filename.suffix in (".js", ".css", ".html", ".webmanifest", ".webp", ".woff2", ".png"):
+            stamp.update(filename.read_bytes())
+    return worker.replace("shell-8.0.0", "shell-8.0.0-" + stamp.hexdigest()[:12])
+
+
 @app.get("/sw.js")
 def worker():
-    response = app.send_static_file("sw.js")
+    response = Response(_worker_code(), mimetype="text/javascript")
     response.headers["Cache-Control"] = "no-cache"
     return response
 
@@ -153,6 +172,10 @@ def demo_diary(uid):
 def access():
     data = request.get_json()
     mode = data["mode"]
+    if mode == "recover":
+        recovery.restore(data)
+        session.clear()
+        return jsonify(message="Password reset. Sign in again.")
     if mode == "demo":
         password = "Demo9" + secrets.token_hex(16)
         uid, errors = auth.register_user("demo_" + secrets.token_hex(8), password, password, "Alex")
@@ -172,7 +195,7 @@ def access():
     else:
         raise ValueError("Choose a sign-in method.")
     session.clear()
-    session.update(uid=uid, demo=(mode == "demo"))
+    session.update(uid=uid, demo=(mode == "demo"), generation=recovery.generation(uid))
     return jsonify(ok=True)
 
 
@@ -243,7 +266,11 @@ def log():
         raise ValueError("Choose a date up to today.")
     time = datetime.strptime(data["time"], "%H:%M").strftime("%H:%M")
     if entry:
-        return checked(models.update_log_entry(g.uid, entry, day.isoformat(), food, grams, time))
+        return checked(
+            models.update_log_entry(
+                g.uid, entry, day.isoformat(), food, grams, time, previous=data.get("previous")
+            )
+        )
     return checked(
         models.add_log_entry(
             g.uid, day.isoformat(), food, grams, time, "demo" if session.get("demo") else "manual"
@@ -352,10 +379,17 @@ def online():
 @app.post("/api/settings")
 def settings():
     data = request.get_json()
+    if data.get("action") == "create_code":
+        if session.get("demo"):
+            raise ValueError("Sign in to a personal account.")
+        return jsonify(code=recovery.issue(g.uid, data["current"]))
     if "password" in data:
         ok, errors = auth.change_password(g.uid, data["current"], data["password"], data["confirm"])
         invalid(errors)
-        return jsonify(message="Password updated.")
+        with db.connection() as c:
+            recovery.revoke(c, g.uid)
+        session["generation"] = recovery.generation(g.uid)
+        return jsonify(message="Password updated. Previous recovery code invalidated.")
     if data.get("action") == "demo":
         if models.count_log_entries(g.uid, "demo"):
             raise ValueError("Sample meals are already present.")
@@ -515,6 +549,10 @@ def photo():
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     from waitress import serve
+
+    from services import maintenance
+
+    maintenance.start()
 
     port = int(os.getenv("NT_PORT", "8501"))
     if not os.getenv("NT_NO_BROWSER"):

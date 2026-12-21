@@ -1,14 +1,14 @@
 "use strict";
-function openPlate() {
+function openPlate(fridge = false) {
   dialog(
-    "Scan a plate",
+    fridge ? "Fridge to recipe" : "Scan a plate",
     scanTabs("plate") +
-      `<small>Choose a provider before adding a photo. Local uses overlapping crops. Gemini can propose tighter boxes and sends the image to Google.</small>
- ${select("engine", "Recognition", [["local", "Local · CLIP"], ...(state.ai ? [["gemini", "Gemini · online"]] : []), ["manual", "Draw boxes manually"]], "local")}
- ${photoBox("Choose a mixed meal", "Photograph the plate from above.", "scan")}
+      `<small>${fridge ? "Photograph visible ingredients. Check each match before searching recipes." : "For one Indian dish, try the 15-class model. It cannot identify unfamiliar dishes reliably."} Choose a provider before adding a photo. Local uses overlapping crops. Gemini can propose tighter boxes and sends the image to Google.</small>
+ ${select("engine", "Recognition", [["local", "Local · CLIP"], ...(fridge ? [] : [["indian", "Indian dishes · single food"]]), ...(state.ai ? [["gemini", "Gemini · online"]] : []), ["manual", "Draw boxes manually"]], "local")}
+ ${photoBox(fridge ? "Choose a fridge photo" : "Choose a meal photo", fridge ? "Use good light and keep ingredients visible." : "Photograph the plate from above.", "scan")}
  <div id="plateStage" hidden><div class="plateView"><div id="plateFrame"><img alt="Plate" id="platePhoto"></div><div id="regions"></div></div>
  <small>Choose each food you recognise. Unselected regions are skipped. Drag on the image to add a region. Similarity is not a probability.</small>
- ${btn("reviewPlate", "Review selected foods", "check", "primary full")}</div>`,
+ ${btn("reviewPlate", fridge ? "Find recipes" : "Review selected foods", "check", "primary full")}</div>`,
     true,
   );
   const frame = $("#plateFrame"),
@@ -83,6 +83,8 @@ function openPlate() {
     const form = new FormData();
     form.append("file", file);
     form.append("provider", provider.value);
+    if (fridge) form.append("intent", "fridge");
+    engine = "Manual";
     regions.length = 0;
     img.src = scanUrl;
     $("#packPreview").hidden = true;
@@ -93,7 +95,7 @@ function openPlate() {
     frame.style.pointerEvents = "none";
     try {
       status.textContent =
-        "Checking the plate… First local use may download models.";
+        "Checking the photo… First local use may download models.";
       const ticket = await api("plate", form);
       while (current()) {
         await new Promise((resolve) => setTimeout(resolve, 950));
@@ -140,6 +142,10 @@ function openPlate() {
       });
     if (!items.length)
       return errorMsg(Error("Choose at least one matching food."));
+    if (fridge) {
+      mealIdeas(items.map((i) => i.name));
+      return;
+    }
     reviewMeal({
       items,
       date: day,

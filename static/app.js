@@ -17,6 +17,7 @@ const icon = (n) => `<i data-lucide="${n}"></i>`,
 const logo = `<div class="logo"><span>${icon("leaf")}</span>NutriTrack</div>`;
 const nav = {
   home: ["layout-grid", "Overview"],
+  coach: ["sparkles", "Companion"],
   diary: ["book-open", "Food diary"],
   planner: ["calendar-range", "Meal planner"],
   recipes: ["chef-hat", "Recipes"],
@@ -110,6 +111,7 @@ function login(register = false) {
       sessionStorage.removeItem(modeKey());
     } catch {}
   }
+  document.documentElement.dataset.palette = "lime";
   generation++;
   waiting = false;
   $("#bubble").hidden = false;
@@ -134,6 +136,7 @@ function login(register = false) {
  <label>Password<input name="password" type="password" required autocomplete="${register ? "new" : "current"}-password" placeholder="${register ? "8+ characters with letters and numbers" : "Your password"}"></label>
  ${register ? '<label>Confirm password<input name="confirm" type="password" required autocomplete="new-password"></label>' : ""}
  <button class="primary">${register ? "Create account" : "Sign in"} ${icon("arrow-right")}</button></form>
+ ${register ? "" : btn("recover8", "Use a recovery code", "key-round", "link full")}
  ${btn("demo", "Explore demo", "play", "outline full")}<small>Demo meals are fictional. Use your account to save your own log.</small>
  ${btn("switch", register ? "Already registered? Sign in" : "New here? Create an account", "", "link full", register ? "" : "yes")}</div></div></section>`;
   $("#access").onsubmit = (e) => {
@@ -154,6 +157,7 @@ async function access(mode, fields = {}) {
   try {
     await api("access", { mode, ...fields });
     await sync();
+    if (mode === "register") intro8();
   } catch (e) {
     notify(e.message);
   } finally {
@@ -169,7 +173,10 @@ async function sync() {
     login();
     return;
   }
-  if (!day) restoreMode();
+  if (!day) {
+    restoreMode();
+    checkOnOpen();
+  }
   if (!state.ai) cloud = false;
   day = day || state.date;
   $("#workspace").hidden = false;
@@ -196,7 +203,8 @@ function render() {
   sidebar();
   if (view === "home") {
     overview(rows, p);
-  } else if (view === "diary")
+  } else if (view === "coach") companion();
+  else if (view === "diary")
     main.innerHTML =
       headline(
         "Food diary",
@@ -204,7 +212,10 @@ function render() {
           " kcal logged · " +
           grams(total(rows, "fibre")) +
           " g known fibre",
-        datePicker() + scanButton() + addButton(),
+        datePicker() +
+          btn("calendar8", "Calendar", "calendar-days", "outline") +
+          scanButton() +
+          addButton(),
       ) + `<div class="card">${mealList(rows, true)}</div>`;
   else if (view === "planner") plannerPage();
   else if (view === "recipes") recipesPage();
@@ -213,6 +224,7 @@ function render() {
   else if (view === "lab") labPage();
   else if (view === "analytics") analyticsPage();
   else if (view === "ideas") ideas("");
+  layout8();
   paint();
 }
 const slots = ["Breakfast", "Lunch", "Snack", "Dinner"];

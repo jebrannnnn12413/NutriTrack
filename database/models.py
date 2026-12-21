@@ -326,10 +326,17 @@ def add_log_entry(user_id, date_text, food, quantity, time_text=None, source="ma
     )
 
 
-def update_log_entry(user_id, entry_id, date_text, food, quantity, time_text=None):
+def update_log_entry(user_id, entry_id, date_text, food, quantity, time_text=None, previous=None):
     """Change an entry. The original time is kept. The WHERE clause makes sure it is this user's entry."""
     calories, protein, carbs, fat, fibre = nutrients_for(food, quantity)
     with connection() as conn:
+        if previous is not None:
+            conn.execute("BEGIN IMMEDIATE")
+            row = conn.execute(
+                "SELECT * FROM food_log WHERE user_id=? AND id=?", (user_id, entry_id)
+            ).fetchone()
+            if not row or entry_from_row(row) != previous:
+                return False, "This meal changed. Refresh your diary before editing."
         cursor = conn.execute(
             "UPDATE food_log SET log_date = ?, food_name = ?, category = ?, quantity_g = ?, calories = ?, "
             "protein = ?, carbs = ?, fat = ?, fibre = ?, log_time = COALESCE(?, log_time) WHERE id = ? AND user_id = ?",

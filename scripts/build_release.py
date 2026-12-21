@@ -30,6 +30,7 @@ PATTERNS = [
     ".github/workflows/*.yml",
     ".gitignore",
     "data/guide.json",
+    "data/indian.json",
     "data/usda.csv",
     "data/nutrition_knowledge/*.md",
     "docs/*.txt",
@@ -82,6 +83,6 @@ def build(output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "output", type=Path, nargs="?", default=ROOT / "dist" / "NutriTrack_7.0_Studio.zip"
+        "output", type=Path, nargs="?", default=ROOT / "dist" / "NutriTrack_8.0_Studio.zip"
     )
     build(parser.parse_args().output)

@@ -8,7 +8,7 @@ function providerTag(response) {
   return `<span class="sourceTag">${icon(response.provider === "gemini" ? "sparkles" : "calculator")}${esc(label)}</span>${response.fallback ? "<p class='hint'>" + esc(response.fallback) + "</p>" : ""}`;
 }
 
-function mealIdeas() {
+function mealIdeas(stocked = null) {
   const remaining = Math.round(
     state.profile.calorie_target -
       total(state.entries.filter((e) => e.date === day)),
@@ -70,6 +70,20 @@ function mealIdeas() {
     toggle.textContent = count ? "Clear all" : "Select priced";
     toggle.ariaLabel = toggle.title = toggle.textContent;
   };
+  if (Array.isArray(stocked)) {
+    for (const b of boxes) b.checked = stocked.includes(pantry[+b.value].name);
+    stock.open = true;
+    const skipped = stocked.filter((n) => !pantry.some((x) => x.name === n));
+    stock.insertAdjacentHTML(
+      "beforebegin",
+      "<p class='hint'>Check the selected foods and prices. " +
+        (skipped.length
+          ? "Unavailable for this diet or preparation · " +
+            esc(skipped.join(", "))
+          : "Add any missing ingredients.") +
+        "</p>",
+    );
+  }
   refresh();
   stock.onchange = refresh;
   toggle.onclick = () => {

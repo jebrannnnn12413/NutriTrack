@@ -1,4 +1,4 @@
-const version = "nutritrack-shell-7.0.2";
+const version = "nutritrack-shell-8.0.0";
 const base = [
   "/",
   "/static/icons.js",
@@ -13,6 +13,8 @@ const base = [
   "/static/bowl.webp",
 ];
 for (const name of [
+  "companion",
+  "studio8",
   "app",
   "dashboard",
   "planner",
@@ -24,14 +26,16 @@ for (const name of [
   "plate",
   "lab",
 ])
-  base.push("/static/" + name + ".js?v=70");
-for (const name of ["studio", "theme", "kitchen", "plus"])
-  base.push("/static/" + name + ".css?v=70");
+  base.push("/static/" + name + ".js?v=80");
+for (const name of ["studio8", "studio", "theme", "kitchen", "plus"])
+  base.push("/static/" + name + ".css?v=80");
 self.addEventListener("install", (e) =>
   e.waitUntil(
     caches
       .open(version)
-      .then((c) => c.addAll(base))
+      .then((c) =>
+        c.addAll(base.map((url) => new Request(url, { cache: "reload" }))),
+      )
       .then(() => self.skipWaiting()),
   ),
 );

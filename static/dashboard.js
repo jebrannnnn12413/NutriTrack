@@ -28,7 +28,7 @@ function sidebar() {
     `<div class="mobileTop">${logo}${btn("menu", "Open navigation", "menu", "icon")}</div>
  <div class="scrim" data-action="menu"></div>
  <div class="rail"><div class="brandRow">${logo}${btn("menu", "Close navigation", "x", "icon mobileX")}</div>
- <nav><small>Workspace</small>${["home", "diary", "planner", "recipes", "foods"].map(route).join("")}
+ <nav><small>Workspace</small>${["home", "coach", "diary", "planner", "recipes", "foods"].map(route).join("")}
  <small>Insights</small>${["lab", "analytics", "progress", "ideas"].map(route).join("")}</nav>
  <div class="railFoot"><button class="streak" data-action="go" data-val="progress">
  <span>${icon("flame")}${streak} day streak</span>
@@ -38,7 +38,7 @@ function sidebar() {
        `<span>${dateText(d, { weekday: "narrow" })}<b class="${grouped.has(d) ? "yes" : ""}">${grouped.has(d) ? icon("check") : ""}</b></span>`,
    )
    .join("")}</span></button>
- <div class="railTools">${btn("settings", "Settings", "settings-2", "railSettings")}${btn("theme", "Toggle theme", "moon", "icon")}</div>
+ <div class="railTools">${btn("palette8", "Quick actions", "search", "icon")}${btn("settings", "Settings", "settings-2", "railSettings")}${btn("theme", "Toggle theme", "moon", "icon")}</div>
  <button data-action="settings" class="person" aria-label="Profile and settings"><span>${esc(person[0].toUpperCase())}</span><b>${esc(person)}<small>${state.demo ? "Demo account" : "Personal account"}</small></b>${icon("chevrons-up-down")}</button>
  </div></div>`;
 }
@@ -94,6 +94,7 @@ function overview(rows, p) {
       datePicker() + scanButton() + addButton(),
     ) +
     quickBar() +
+    homeCoach(rows, p) +
     `<section class="board"><article class="daily"><div class="dish"></div><div class="dailyText">
  <h2><span>${icon("flame")}</span> Daily calories</h2>
  <div class="energy">${num(kcal)} <span>/ ${num(goal)} kcal</span></div>

@@ -43,10 +43,10 @@ def food_model():
 
 
 @lru_cache(maxsize=1)
-def second_model():
+def resources():
     import onnxruntime as ort
-    from tokenizers import Tokenizer
 
+    ort.disable_telemetry_events()
     folder = get_secret("CLIP_MODEL_PATH")
 
     def asset(file):
@@ -63,6 +63,20 @@ def second_model():
         path = asset(f"onnx/{kind}_model_quantized.onnx")
         return ort.InferenceSession(path, options, providers=["CPUExecutionProvider"])
 
+    return network, asset
+
+
+@lru_cache(maxsize=1)
+def vision_model():
+    network, _ = resources()
+    return network("vision")
+
+
+@lru_cache(maxsize=1)
+def second_model():
+    from tokenizers import Tokenizer
+
+    network, asset = resources()
     names = DISHES.replace("\n", "|").split("|")
     names += [name.replace("_", " ") for name in food_model()[1].config.id2label.values()]
     names = list(dict.fromkeys(names))
@@ -77,7 +91,7 @@ def second_model():
         tokens = tokenizer.encode_batch(prompts[i : i + 12])
         ids = np.array([t.ids for t in tokens], dtype=np.int64)
         vectors.append(encoder.run(None, {"input_ids": ids})[0])
-    return network("vision"), names + REJECT, normalized(np.vstack(vectors))
+    return vision_model(), names + REJECT, normalized(np.vstack(vectors))
 
 
 def second_opinion(image):

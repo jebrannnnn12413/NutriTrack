@@ -16,7 +16,45 @@ DATA = Path(__file__).resolve().parents[1] / "data"
 lock = Lock()
 
 
+ALIASES = {
+    "chapatti": "roti",
+    "rotis": "roti",
+    "chappati": "roti",
+    "daal": "dal",
+    "chawal": "rice",
+    "doodh": "milk",
+    "anda": "egg",
+    "ande": "eggs",
+    "paise": "budget",
+    "sasta": "affordable",
+    "mess": "mess hostel",
+    "khaana": "meal",
+    "khana": "meal",
+    "protien": "protein",
+    "protiens": "protein",
+    "protine": "protein",
+    "calries": "calories",
+    "calroies": "calories",
+    "breaky": "breakfast",
+    "tiffin": "lunch",
+    "dinner": "dinner evening",
+    "sabji": "sabzi",
+    "cantine": "canteen",
+    "दाल": "dal",
+    "रोटी": "roti",
+    "दूध": "milk",
+    "चावल": "rice",
+    "प्रोटीन": "protein",
+    "सस्ता": "affordable",
+    "पनीर": "paneer",
+    "अंडा": "egg",
+    "दही": "curd",
+}
+
+
 def words(text):
+    text = re.sub(r"[a-zA-Z]+|[\u0900-\u097f]+", lambda m: ALIASES.get(m[0].casefold(), m[0]), text)
+
     text = text.casefold().replace("fiber", "fibre").replace("dahi", "curd")
     text = re.sub(r"\b(carbs?|carbohydrate)\b", "carbohydrates", text)
     text = re.sub(r"\b(proteins|vitamins|minerals)\b", lambda m: m[0][:-1], text)
@@ -62,6 +100,11 @@ def retrieve(question, deep=False):
     query = vectorizer.transform([words(question)])
     title, body = np.split((matrix @ query.T).toarray().ravel(), 2)
     lexical = 0.54 * title + 0.46 * body
+    query_terms = set(vectorizer.build_analyzer()(words(question)))
+    if query_terms:
+        for i, c in enumerate(chunks):
+            title_terms = set(vectorizer.build_analyzer()(words(c["title"])))
+            lexical[i] += 0.16 * len(query_terms & title_terms) / len(query_terms)
     scores = lexical.copy()
     threshold = 0.105
     note = "Local search"

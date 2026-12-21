@@ -54,17 +54,27 @@ Use `GET /api/reference` after login for the current machine-readable method and
 
 | Method | Path | Payload or result |
 |---|---|---|
-| POST | access, logout | Access accepts mode demo, register or login. Login needs username and password. Registration adds display_name and confirm. |
+| POST | access, logout | Access accepts mode demo, register, login or recover. Recovery uses username, code, password and confirm. Login needs username and password. Registration adds display_name and confirm. |
 | GET | state | Server day, profile, foods, diary, planning data, personal settings and connection flags. Signed-out clients receive signed_out. |
 | POST | memory | Replace custom settings. Merge the previous settings when preserving omitted values. Keys include likes, avoid, allergies, routine, budget, target, prices, iron and calcium. Amounts use INR or mg per 100 g keyed by exact food name. resetPortions removes learned sizes. clear removes preferences, prices, minerals, sizes and photo feedback. |
 | GET | lab?end=YYYY-MM-DD | Month to date and a 28-day weight window. Unavailable correlations are null. Check energy.status before displaying optional estimates. |
-| POST | plate | Multipart file and provider local or gemini. The cloud choice uploads the image to Google. Returns HTTP 202 and a job identifier. |
+| POST | plate | Multipart file and provider local, indian or gemini. Only gemini uploads the photo to Google. With that provider, intent=fridge requests visible ingredients. Returns HTTP 202 and a job identifier. |
 | GET | plate/{job} | Poll once per second. HTTP 202 means pending. A successful result includes engine, seconds and regions with box in percent [left, top, width, height], labels and suggested library matches. Reading consumes the result. |
 | POST | ask, check | Send question, history, cloud and semantic to ask. Check performs a real Gemini request using the server credential. Examine provider and fallback on each response. |
 | POST | food, log, settings, tracker, recipe | Account-specific library, diary, profile, hydration, weight and planning forms. See studio.py and database/planning.py for action-specific fields. |
 | POST | photo, barcode, label, usda | Single-food scan, barcode, nutrition text and catalogue tools. |
 | POST | meals, week | Ingredient matching and weekly review with optional cloud explanations. |
 | GET | insights, forecast, ideas | Diary analysis, calorie forecasting and suggestions. |
+| POST | adapt | Preview a menu with start, days, budget, focus (balanced, protein or cost), remaining and local time. No diary or planner writes. |
+| POST | schedule | Confirm plans as day, meal and ingredients (name and grams), plus a daily budget. All selections are checked and saved together. |
+| POST | revise | Send text to propose a change for today or yesterday. Confirm via log with the selected original row in previous. |
+| POST | menu | Send text with one dish and optional price per line. Returns suggested matches, prices, eligible foods and unmatched lines. |
+| GET | patterns?end=YYYY-MM-DD | Up to 90 days of observations with groups, unusual totals and rolling errors where possible. |
+| GET / POST | activity | Read recent records or submit rows containing date and optional steps, minutes or sleep in hours. Blank values preserve existing data. |
+| GET | health | Database, optional installed packages, note count, detection metrics and key presence. |
+| POST | probe | Send a generic assistant request to the configured Gemini provider. Check provider, model, reason and content. |
+| POST | updates | Check the configured GitHub repository from a loopback Git checkout. No installation or branch changes. |
+| POST | settings | Use action create_code and current password to issue a single-use account recovery code. Keep the response private. |
 | GET / POST | export/{kind}, import/{kind} | Download account CSV or upload a reviewed CSV from Settings. |
 
 JSON errors include an `error` field. Handle 400 for invalid data, 401 for expired sessions, 403 for rejected writes, 404 for unavailable jobs, 413 for large bodies and 429 for a busy scanner. Plate jobs use two threads in one server process. A per-account cap of two active scans and a global cap of twelve jobs limit queued work. A new submission discards old completed jobs. Restarting loses pending jobs.

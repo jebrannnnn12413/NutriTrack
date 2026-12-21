@@ -12,6 +12,9 @@
 !static/**
 !studio.py
 !data/guide.json
+!data/indian.json
 !data/usda.csv
 
 !scripts/diary_backup.py
+
+!scripts/protected_backup.py

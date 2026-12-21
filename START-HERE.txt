@@ -1,9 +1,15 @@
-NutriTrack Studio 7.0
+NutriTrack Studio 8.0
+
+Already connected to Git? Stop the server with Ctrl+C. Run Update-NutriTrack.bat and then Start-NutriTrack.bat in this folder. Your local keys and diary stay in place.
+
+First installation from a ZIP
 
 1. Extract the entire ZIP to a new writable folder. Close any older server with Ctrl+C.
 2. Keep a backup of your old folder. To keep accounts and history, copy data/nutritrack.db into the new data folder before first launch. Copy .env next to studio.py to keep API settings. Leave old virtual environments behind.
 3. On Windows, double-click Start-Lite.bat for the quickest setup or Start-NutriTrack.bat for local photo recognition and semantic search. Keep the console open. The first installation needs internet and 64-bit Python. Python 3.12 is recommended.
 4. Open http://127.0.0.1:8501 if the browser does not open. Choose Explore demo for sample records or sign in to your personal account.
+
+Open Companion to plan meals within a rupee budget, scan a menu, find recipes, explore patterns and test Gemini. Use Ctrl+K to jump to a tool.
 
 Things to try in the Overview bar
 
@@ -22,4 +28,4 @@ Use Settings > Devices & offline in a personal account to save an encrypted diar
 
 Run Backup-NutriTrack.bat to save all local accounts. Store backups privately. To restore, stop the server, drag a trusted backup onto Restore-NutriTrack.bat and read the confirmation.
 
-See README.md for details. The docs folder includes the technical report, API guide and Gemini troubleshooting.
+See README.md for details. The docs folder includes the Studio 7 technical report, Studio 8 model evaluation, API guide and Gemini troubleshooting.

@@ -1,22 +1,39 @@
-# NutriTrack Studio 7.0
+# NutriTrack Studio 8.0
 
-A local Python food diary for logging packaged foods, building recipes from the ingredients at hand and reviewing weekly patterns. The app runs in a browser with a local SQLite database.
+Plan the next meal from what you’ve already eaten, what’s in your fridge and what you want to spend. NutriTrack combines a food diary, meal planner and nutrition assistant. Python and SQLite run on your computer.
 
-![Dashboard showing fictional diary entries](docs/images/dashboard.png)
+![Daily companion with a sample diary](docs/images/companion.png)
+
+**Already connected to Git?** Stop Studio with Ctrl+C, double-click **Update-NutriTrack.bat**, then **Start-NutriTrack.bat**. Keep your current folder. The first launch after this update may need internet for Python dependencies.
+
+**New here?** Clone the repository, start **Start-Lite.bat** on Windows and choose **Explore demo**. No API keys are required. For local image recognition or semantic search use **Start-NutriTrack.bat**. [More setup options](#run-on-windows) · [Verification](docs/VERIFICATION.md) · [Model results](docs/INDIAN-DISHES.md)
+
+~~~sh
+git clone https://github.com/jebrannnnn12413/NutriTrack.git
+cd NutriTrack
+~~~
+
+## A day with Companion
+
+1. In Overview, type “2 rotis and a katori dal”. Check the weights and confirm. To edit an existing meal, try “Change yesterday’s lunch to 3 rotis”. Select the original item and review the change.
+2. Open **Companion → Plan my meals**. Set a daily rupee limit, choose one, three or seven days and prioritise protein, calories or cost. The preview uses logged food, existing bookings, your diet, saved exclusions, familiar meals and known prices. Swap options and select the meals to schedule. Empty slots can mean there is no suitable match. Missing prices make the total incomplete.
+3. Cooking at home? Use **Fridge to recipe** and confirm each ingredient. Eating out? Choose **Read a menu**, paste a menu or scan an English photo and adjust dishes, prices and portions. Protein per rupee uses your food library and the price you confirm. Restaurant preparation can differ.
+4. Open **Eating patterns** after 14 logged days. The app groups similar days, highlights unusual totals and compares predictions against later observations. **Diary calendar** opens the entries behind a date. **Movement & sleep** accepts manual entries or a CSV with the header `date,steps,minutes,sleep` and dates in YYYY-MM-DD format. Sleep is in hours. Activity does not change calorie goals.
+5. Press **Ctrl+K** to find a tool. Choose **Personalise** for colours and Overview widgets. **System checks** tests the database, lists optional packages, checks for app updates and can send a sample chat request to Gemini.
+
+[Overview](docs/images/dashboard.png) · [Mobile companion](docs/images/companion-mobile.png) · [Three-day meal preview](docs/images/menu-preview.png)
 
 ## Git setup and updates
 
-Keep one checkout for everyday use. Clone your private repository once using Git for Windows. For an existing release folder, keep a backup and use the one-time connector if supplied. Stop the old server first. If using a fresh clone, copy your previous .env and data/nutritrack.db into their corresponding locations before first launch. Do not put credentials into a remote URL.
+Keep a single checkout for daily use. The updater fetches main, checks for local code edits, backs up an existing SQLite database when an update is available and only applies a fast-forward. It refuses to overwrite ignored files. The optional daily check in System checks contacts GitHub to compare revisions. You control when to install an update.
 
-For future updates close Studio, run **Update-NutriTrack.bat**, then restart your usual launcher. The updater runs from the existing Python environment. It fetches main, checks for local edits, backs up the SQLite database when an update is available and only applies a fast-forward. It refuses to overwrite ignored files. When Git prompts for access, sign in to the GitHub account that owns the private repository.
+The local .env, diary, backups, virtual environments and downloaded model caches are ignored. Keep personal exports and credentials outside tracked folders. Never force-add private files or put credentials in a Git URL. Keep an independent backup before changing computers.
 
-The private .env, live database, backups, local environments and model weights are ignored. Keep personal exports and credentials outside tracked folders. Do not force-add ignored files. Keep an independent backup before changing computers. The repository contains source code and sample assets only.
-
-## Try Studio 7
+## More things to try
 
 1. Type **Aaj maine 2 roti, ek katori dal aur chai pi** into Overview. For voice entry select the microphone, choose English / Hinglish or Hindi, start listening and check the transcript. Speech recognition may use your browser provider's servers. You can always type.
 2. Review the foods, date and grams. Try **Correct with words** with “actually 3 roti”. Select the portion checkbox to save grams per unit. Confirm to write the meal. Try **Repeat yesterday’s lunch** after logging a lunch the previous day. The parser recognises common names and units and may omit unfamiliar words. Add missing foods or remove unwanted matches.
-3. Choose the camera for a mixed plate. Pick Local, Gemini or manual. The local scanner ranks nine overlapping image crops. Its boxes are approximate. Gemini receives the photo only when selected. Draw missing boxes and remove errors. Pick each recognised food and type measured weights. Enabling feedback stores label pairs and counts in this account. Two matching reviews prioritise a suggestion without retraining a model. Photos are excluded from the feedback export.
+3. Choose the camera for a mixed plate. Pick Local, Gemini or manual. For one supported dish choose **Indian dishes · single food**. This local classifier can abstain and needs the full install. See the [15 labels and evaluation](docs/INDIAN-DISHES.md). The local scanner ranks nine overlapping image crops. Its boxes are approximate. Gemini receives the photo only when selected. Draw missing boxes and remove errors. Pick each recognised food and type measured weights. Enabling feedback stores label pairs and counts in this account. Two matching reviews prioritise a suggestion without retraining a model. Photos are excluded from the feedback export.
 4. Try **Remember I like paneer**, **Plan dinner tomorrow**, **Show my shopping list**, **Create a recipe** or **Explain my charts**. The assistant opens the relevant tool. Check and save changes yourself. Preferences and optional portions persist per account. They can be cleared in Assistant memory. Cloud explanations can include relevant preferences such as your routine. Keyword filters cannot establish allergy safety.
 5. Open **Insights lab** for month-to-date results, a 13-week diary heatmap, a 14-day protein chart, meal timing and target coverage. Select a date to see that period. Use **Monthly report** and print to PDF. Food cost uses current example prices or saved overrides. Price and mineral records use exact food names. Only supplied iron and calcium values count. Check the recorded coverage.
 6. Choose **Compare foods** to compare three items per 100 g, typical serving or equal calories. Alternatives come from eligible pantry items. Similarity uses absolute differences in protein, carbs and fat per 100 g. The price and fibre filters also compare equal weights. Prices are editable.
@@ -45,14 +62,14 @@ Camera access needs permission in a supported browser on localhost or HTTPS. You
 
 Meal matching uses a limited set of two- and three-ingredient combinations. It filters by dietary tags, caps estimated ingredient cost at your budget, and accepts meals within 20% of the target. Prices are editable examples for one search. Actual purchase costs depend on package sizes, preparation and local prices. Additional seasonings, oils or substitutions will change the totals.
 
-Read the [technical report](docs/NutriTrack_7.0_Technical_Report.pdf) for architecture, privacy and validation.
+The [Studio 7 technical report](docs/NutriTrack_7.0_Technical_Report.pdf) covers the previous release. See the [API guide](docs/API.md) for current endpoints.
 
 ## Run on Windows
 
-1. Extract the whole ZIP into a new writable folder. Keep your previous folder intact.
+1. Open the cloned repository. If you downloaded a ZIP instead, extract the whole archive to a writable folder. Git updates require a connected checkout.
 2. Open NutriTrack and double-click **Start-NutriTrack.bat**. Keep the terminal open. Setup installs Python packages into a project environment on the first run. The app opens at [127.0.0.1 on port 8501](http://127.0.0.1:8501). Stop it with Ctrl+C.
 3. Choose **Explore demo** to see sample charts immediately. Use **New here? Create an account** to keep a personal diary. The demo is a separate temporary account. Sign out to delete it and its records.
-4. Run the full launcher and try a scan and Deep search while online. The first use fetches pretrained model files, roughly 560 MiB combined, in addition to the Python packages. Subsequent runs reuse the cache. The ZIP excludes model weights.
+4. Run the full launcher and try a scan and Deep search while online. The first use fetches pretrained model files, roughly 560 MiB combined, in addition to the Python packages. Subsequent runs reuse the cache. The small Indian classification head is included. The pretrained model files download separately.
 
 **Need a quick start?** Double-click **Start-Lite.bat** to skip installing optional vision and semantic-search packages. Lite includes manual plate editing, voice and text entry, the diary, 7,785 offline USDA records, chat and forecasting. Use the full launcher later in the same folder.
 
@@ -64,9 +81,9 @@ winget install --exact --id Python.Python.3.12 --architecture x64
 
 If setup fails on optional packages the full launcher tries the core tracker. If the browser does not open, use the address printed in the terminal. If an old instance is using the port, close it before starting this one.
 
-## Keep your old diary
+## Moving a diary to a fresh installation
 
-Close both versions. Back up the previous data/nutritrack.db. Before starting this fresh copy, copy the backed-up database into its data folder. If a new database already exists, preserve it separately first. Studio 7 adds versioned preferences, duplicate protection and scan feedback tables at startup. It keeps diary and recipe records. Copy your old .env file beside studio.py to keep your local API settings. Avoid copying old virtual environments. CSV exports are available in Profile & settings under Data & sample meals. Protect the database as personal information.
+Close both versions. Back up the previous data/nutritrack.db. Before starting this fresh copy, copy the backed-up database into its data folder. If a new database already exists, preserve it separately first. Studio adds missing database tables at startup. It keeps diary and recipe records. Copy your old .env file beside studio.py to keep your local API settings. Avoid copying old virtual environments. CSV exports are available in Profile & settings under Data & sample meals. Protect the database as personal information.
 
 ## Backup and recovery
 
@@ -74,9 +91,17 @@ On Windows run **Backup-NutriTrack.bat** after setup. To restore, close the serv
 
 From a terminal use `python scripts/diary_backup.py` and `python scripts/diary_backup.py --restore path/to/backup.db`. Output goes to the backups directory beside the database. Keep the previous folder until you have checked the new diary.
 
+### Optional encrypted snapshots
+
+Run `python -m scripts.protected_backup --new-key` once in the project environment and store the result in a password manager. Set NT_BACKUP_KEY to that value and NT_BACKUP_DIR to a private absolute folder path in your local .env. Restart Studio. While running, it checks hourly and writes one encrypted snapshot per calendar day. If the folder is synced, only place encrypted copies there. Keep the key separate. Review the console for failures and manage retention yourself.
+
+To recover, use `python -m scripts.protected_backup --decrypt path/to/snapshot.ntbackup --out restored.db` with the matching key configured. Treat restored.db as private. Stop Studio and use the normal restore process described above. A password reset cannot recover a lost backup key.
+
+Under **Settings → Account recovery**, generate a one-time code and store it privately before you need it. Choose **Use a recovery code** on the sign-in screen. Resetting the password invalidates previous sessions and the code. Generate a new one after signing back in.
+
 ## Run from VS Code
 
-From the extracted NutriTrack directory in a Windows terminal with Python available, run
+From the NutriTrack directory in a Windows terminal with Python available, run
 
 ```powershell
 python -m venv .venv
@@ -105,7 +130,7 @@ Use requirements.txt for the lighter install. On Linux or macOS use python3 and 
 
 ## Settings and privacy
 
-No API keys are needed for the local demo. For optional online tools, copy .env.example to .env beside studio.py and set your own GEMINI_API_KEY and/or USDA_API_KEY. Use GEMINI_MODEL to select a supported model on your account. Restart the app. Never share .env, your keys, or your database. Test Gemini from Settings → Assistant connection. Select **Use Gemini in chat** or choose **Gemini** in the floating assistant. Look for the provider and model on each answer. See [assistant troubleshooting](docs/Gemini.txt).
+No API keys are needed for the local demo. For optional online tools, copy .env.example to .env beside studio.py and set your own GEMINI_API_KEY and/or USDA_API_KEY. Use GEMINI_MODEL to select a supported model on your account. Restart the app. Never share .env, your keys, or your database. Test Gemini from Settings → Assistant connection. Select **Use Gemini in chat** or choose **Gemini** in the floating assistant. Studio remembers your selection for this account in this browser, including after sign-out. Choose Local to switch back. Look for the provider and model on each answer. See [assistant troubleshooting](docs/Gemini.txt).
 
 Label OCR runs in your browser using bundled Tesseract.js files. Extracted text goes to the local Python server for conversion. Barcode and meal photos are processed in memory by the local server. Open Food Facts requests send a barcode only after you choose online lookup. Product information comes from [Open Food Facts](https://world.openfoodfacts.org/) under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/). Results can be incomplete or out of date.
 
@@ -117,7 +142,7 @@ Local search and chat work without sending questions to an external provider. If
 
 - 39 original foods plus 12 regional recipe estimates seed a new account. Edit the values for your preparation. Recipes and food labels vary. The separate offline catalogue contains 7,785 records with energy and macronutrients from [USDA FoodData Central SR Legacy, April 2018](https://fdc.nal.usda.gov/download-datasets/). Each entry has an FDC ID. Missing optional values remain unknown. This historical snapshot does not track current packaged products.
 - To reproduce data/usda.csv, download the [SR Legacy CSV archive](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip) and run `python scripts/build_food_index.py path/to/archive.zip`.
-- The 54 notes include the original handbook and new explanations and project guides. The records include their source or identify a local guide. These are educational tools. Ask a qualified professional about medical conditions or a prescribed diet.
+- The 74 notes include the original handbook and new explanations and project guides. The records include their source or identify a local guide. These are educational tools. Ask a qualified professional about medical conditions or a prescribed diet.
 - Pretrained models are [Food-101 ViT](https://huggingface.co/nateraw/vit-base-food101), [CLIP via Xenova ONNX](https://huggingface.co/Xenova/clip-vit-base-patch32) and [MiniLM](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2). Food artwork is illustrative. Licences for locally bundled Lucide, Plus Jakarta Sans and Chart.js are in static/LICENSES.txt.
 
 See the [API guide](docs/API.md), [verification](docs/VERIFICATION.md) for tests and [deployment](docs/DEPLOYMENT.md) for running locally or in Docker.

@@ -215,7 +215,7 @@ function settings() {
   const p = state.profile;
   dialog(
     "Profile & settings",
-    `<div class="settingsTools">${btn("memory", "Memory", "brain", "outline")}${btn("device", "Devices & offline", "smartphone", "outline")}${btn("theme", "Theme", "moon", "outline")}</div><form id="profile">
+    `<div class="settingsTools">${btn("diagnose", "System checks", "activity", "outline")}${btn("layout8", "Layout", "palette", "outline")}${btn("memory", "Memory", "brain", "outline")}${btn("device", "Devices & offline", "smartphone", "outline")}${btn("theme", "Theme", "moon", "outline")}</div><form id="profile">
  <div class="two">${field("display_name", "Name", p.display_name, "text", 'maxlength="30"')}${select("diet_type", "Dietary preference", diets, p.diet_type)}</div>
  <h3>Daily targets</h3><div class="two">${["calorie", ...macros].map((k) => field(k + "_goal", k === "calorie" ? "Energy (kcal)" : names[k] + " (g)", p[k + "_target"], "number")).join("")}</div>
  <details><summary>Estimate targets from my profile</summary><p>Optional adult estimates for general education.</p><div class="two">
@@ -248,10 +248,24 @@ function settings() {
  ${["log", "foods"].map((k) => `<p><a href="/api/export/${k}">Download ${k} CSV</a></p><label>Import ${k} CSV<input type="file" data-import="${k}" accept=".csv"></label>`).join("")}
  ${btn("samples", "Add demo meals", "calendar-plus", "outline", "demo")}${btn("samples", "Remove demo meals", "trash-2", "outline", "remove")}${btn("samples", "Restore starter foods", "refresh-cw", "outline", "restore")}</details>
  <details><summary>Assistant connection</summary><p>${state.notes} notes · ${state.ai ? "Key found · Test the connection below" : "No Gemini key. Local answers available."}</p>${btn("check", "Test Gemini", "wifi", "outline")}<p id="check"></p></details>
- ${state.demo ? "<p>Demo changes are temporary. Sign out to remove this sample account.</p>" : `<details><summary>Change password</summary><form id="password">${field("current", "Current password", "", "password")}${field("password", "New password", "", "password")}${field("confirm", "Confirm password", "", "password")}${submit("Update password")}</form></details>`}
+ ${state.demo ? "<p>Demo changes are temporary. Sign out to remove this sample account.</p>" : `<details><summary>Account recovery</summary><p>Keep a private one-time code in your password manager. Creating a code or changing your password invalidates the old code.</p><form id="code8">${field("current", "Current password", "", "password")}${submit("Create recovery code")}</form><div id="secret8"></div></details><details><summary>Change password</summary><form id="password">${field("current", "Current password", "", "password")}${field("password", "New password", "", "password")}${field("confirm", "Confirm password", "", "password")}${submit("Update password")}</form></details>`}
  ${btn("logout", "Sign out", "log-out", "danger full")}`,
   );
   onSubmit("#profile", (data) => save("settings", data));
+  if ($("#code8"))
+    onSubmit("#code8", async (data) => {
+      const target = $("#secret8");
+      const code = await api("settings", {
+        action: "create_code",
+        current: data.current,
+      });
+      if (!target.isConnected || !modal.open) return;
+      $("#code8").reset();
+      target.textContent = code.code;
+      modal.addEventListener("close", () => target.replaceChildren(), {
+        once: true,
+      });
+    });
   if ($("#password")) onSubmit("#password", (data) => save("settings", data));
 }
 function scan() {
@@ -383,11 +397,11 @@ async function forecast(include = false) {
   paint();
 }
 function modeKey() {
-  return "nutritrack-chat-" + state.profile.user_id;
+  return "nutritrack-chat-" + state.personal.ref;
 }
 function restoreMode() {
   try {
-    cloud = !!state.ai && sessionStorage.getItem(modeKey()) === "gemini";
+    cloud = !!state.ai && localStorage.getItem(modeKey()) === "gemini";
   } catch {
     cloud = false;
   }
@@ -395,7 +409,7 @@ function restoreMode() {
 function selectMode(useGemini) {
   cloud = !!state.ai && useGemini;
   try {
-    sessionStorage.setItem(modeKey(), cloud ? "gemini" : "local");
+    localStorage.setItem(modeKey(), cloud ? "gemini" : "local");
   } catch {}
   chatMode();
 }
@@ -420,7 +434,7 @@ function chatMode() {
   $("#consent").textContent = state.ai
     ? cloud
       ? "Google receives your question, recent Gemini chat and relevant food data."
-      : "Select Gemini to send questions and relevant food data to Google."
+      : "Choose Gemini to send relevant food data and questions to Google. Your choice is remembered in this browser."
     : "Local answers only. Add GEMINI_API_KEY to .env to enable Gemini.";
   if (semantic)
     $("#consent").textContent += " Deep search uses MiniLM for retrieval.";

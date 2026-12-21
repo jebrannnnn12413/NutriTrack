@@ -220,5 +220,125 @@
     "text": "An empty day means nothing was logged. The app omits missing days from model training. A partly logged day still enters the totals and can make the average look lower.",
     "organization": "NutriTrack · Logging guide",
     "url": ""
+  },
+  {
+    "title": "Indian hostel mess thali estimation",
+    "text": "Log each visible component of a mess thali separately. Start with roti, rice, sabzi, dal and curd. Mark an extra helping as another serving. For a dish with unknown oil or portions, choose a similar cooked preparation, check the weight and treat the total as approximate.",
+    "organization": "NutriTrack guide",
+    "url": ""
+  },
+  {
+    "title": "Budget meal planning in rupees",
+    "text": "Set a daily budget in Companion → Plan my meals. Prices are per 100 g of the preparation in your library. Replace the examples with local prices under Insights lab. Already logged and planned items count toward the day. Check the count of items without prices.",
+    "organization": "NutriTrack guide",
+    "url": ""
+  },
+  {
+    "title": "Affordable vegetarian protein in a hostel",
+    "text": "Compare dal, chole, rajma, curd and paneer by protein per rupee using your own prices. For a mess lunch, compare your usual serving of dal with a second serving or a side of curd. Check that the prices and weights refer to cooked food.",
+    "organization": "NutriTrack guide",
+    "url": ""
+  },
+  {
+    "title": "Packing a lunch for university",
+    "text": "Save a familiar lunch as a recipe with weighed portions, for example rice, rajma and curd. Schedule servings on class days. The planner adds ingredient amounts to the shopping list. Weights refer to the preparation in the recipe.",
+    "organization": "NutriTrack guide",
+    "url": ""
+  },
+  {
+    "title": "What is a personalised portion",
+    "text": "When logging by voice or text, weigh a usual serving once and tick Remember this portion in the review. If you entered two rotis, give the combined weight. The diary divides that weight by two to learn the weight per piece. Clear saved portions in Assistant memory.",
+    "organization": "NutriTrack guide",
+    "url": ""
+  },
+  {
+    "title": "Meal prep batch cooking and dividing servings",
+    "text": "Weigh the full cooked batch, then weigh one portion. Multiply each ingredient weight by the portion weight divided by the batch weight. Save those ingredient quantities in a one-serving recipe. Include the oil or sauce you actually used.",
+    "organization": "NutriTrack guide",
+    "url": ""
+  },
+  {
+    "title": "How to log chai milk and sugar",
+    "text": "A cup of chai can vary considerably. For a repeatable estimate, create a recipe with the milk and sugar actually used per cup. Use the editable Masala chai estimate when you do not know the recipe. Avoid logging both the estimate and its ingredients.",
+    "organization": "NutriTrack guide",
+    "url": ""
+  },
+  {
+    "title": "Restaurant menu calorie estimates",
+    "text": "Choose Read a menu and check the text line by line. A match uses your food library and its default serving. Confirm what the restaurant serves, adjust the portion and check sauces and sides. A printed price cannot determine a serving weight.",
+    "organization": "NutriTrack guide",
+    "url": ""
+  },
+  {
+    "title": "Fridge scan and ingredient suggestions",
+    "text": "Use Fridge to recipe with visible ingredients in good light. Select the foods you recognise and add missed ones in Available ingredients. The meal builder works from ingredient names and prices. It cannot judge food freshness or safety.",
+    "organization": "NutriTrack guide",
+    "url": ""
+  },
+  {
+    "title": "Why food cost is missing",
+    "text": "Insights lab only totals items with a price. Prices follow the exact saved food name. Open Prices & mineral values and enter rupees for 100 g. A price change affects past reports as well as new ones.",
+    "organization": "NutriTrack guide",
+    "url": ""
+  },
+  {
+    "title": "How to read the nutrition radar",
+    "text": "The radar compares the average of recorded days with your current calorie, protein, carbohydrate and fat targets. A point beyond the goal line means the average exceeded that target. Empty days are excluded, so partial logs can skew the chart.",
+    "organization": "NutriTrack guide",
+    "url": ""
+  },
+  {
+    "title": "Sleep and step tracker import",
+    "text": "Open Companion → Movement & sleep. Import daily totals using date,steps,minutes,sleep as the header. Sleep is measured in hours. The import updates listed dates and does not add exercise calories to your target.",
+    "organization": "NutriTrack guide",
+    "url": ""
+  },
+  {
+    "title": "Calendar and correcting an earlier meal",
+    "text": "Open the diary calendar and select the meal date. You can also type Change yesterday’s lunch to 3 rotis. Select the original item, check the new amount and confirm. Other foods in that meal stay unchanged.",
+    "organization": "NutriTrack guide",
+    "url": ""
+  },
+  {
+    "title": "How to use Gemini and check replies",
+    "text": "Select Gemini inside chat. The choice is stored for this account in this browser. System checks can run a sample chat without diary data. If a response falls back to local search, read the reason under that reply. Deep search controls retrieval separately.",
+    "organization": "NutriTrack guide",
+    "url": ""
+  },
+  {
+    "title": "Offline diary and pending sync",
+    "text": "Enable offline storage in Devices & offline on a personal account. Unlock the saved copy using the separate offline passphrase. Reconnect to the original server and account. Keep local storage intact until all pending meals have synced.",
+    "organization": "NutriTrack guide",
+    "url": ""
+  },
+  {
+    "title": "Eating pattern groups and unusual days",
+    "text": "The pattern view groups days by logged calories, protein, evening energy share and meal slots. It highlights totals far from your usual median. An unusual day can reflect missing entries, a duplicate or a genuine change. Review the underlying entries before drawing conclusions.",
+    "organization": "NutriTrack guide",
+    "url": ""
+  },
+  {
+    "title": "Daily protein consistency chart",
+    "text": "The protein bars show fourteen days, with a horizontal reference at your saved goal. The monthly count uses only days with food records in the selected month. These two periods can differ near the beginning of a month.",
+    "organization": "NutriTrack guide",
+    "url": ""
+  },
+  {
+    "title": "Comparing two foods by calories or portions",
+    "text": "Choose Compare foods and select equal calories to compare the portion size that supplies the same energy. Choose 100 g to compare equal weights instead. The usual portion option uses each food’s saved serving.",
+    "organization": "NutriTrack guide",
+    "url": ""
+  },
+  {
+    "title": "Shopping list and meal swaps",
+    "text": "Preview a menu, then choose Swap to see an alternative using your available budget. Untick any slots you want to leave open. Saving adds the selected meals to the planner. The shopping list combines ingredient weights for the chosen week.",
+    "organization": "NutriTrack guide",
+    "url": ""
+  },
+  {
+    "title": "Mixed plates and Indian food recognition",
+    "text": "For one supported Indian dish, choose the Indian classifier. For a thali, use the mixed-plate option or draw regions yourself. A classifier cannot tell whether oil, cream or extra ingredients were used. Weigh each serving before confirming.",
+    "organization": "NutriTrack guide",
+    "url": ""
   }
 ]

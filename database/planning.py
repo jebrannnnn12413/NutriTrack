@@ -9,6 +9,9 @@ from database import db, models
 TIMES = {"Breakfast": "08:30", "Lunch": "13:00", "Snack": "16:30", "Dinner": "19:30"}
 KEYS = ("calories", "protein", "carbs", "fat", "fibre")
 TABLES = """
+CREATE TABLE IF NOT EXISTS activity (
+ uid INTEGER REFERENCES users(id) ON DELETE CASCADE, day TEXT, steps INTEGER, minutes REAL, sleep REAL, PRIMARY KEY(uid,day));
+
 CREATE TABLE IF NOT EXISTS wellness (
     uid INTEGER REFERENCES users(id) ON DELETE CASCADE, day TEXT, water INTEGER, weight REAL,
     PRIMARY KEY (uid,day));
@@ -26,9 +29,10 @@ CREATE INDEX IF NOT EXISTS plans_by_user ON plans(uid,day);
 
 def initialize():
     from database.personal import SCHEMA as preferences
+    from database.recovery import TABLES as security
 
     with db.connection() as c:
-        c.executescript("BEGIN IMMEDIATE;" + TABLES + preferences)
+        c.executescript("BEGIN IMMEDIATE;" + TABLES + preferences + security)
         if "method" not in {row["name"] for row in c.execute("PRAGMA table_info(recipes)")}:
             c.execute("ALTER TABLE recipes ADD COLUMN method TEXT NOT NULL DEFAULT ''")
 

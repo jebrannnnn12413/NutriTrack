@@ -1,6 +1,20 @@
-# Studio 7 verification
+# Studio 8 verification
 
-## Checks on Python 3.12 and Linux
+On Python 3.12 and Linux, all 240 tests passed. The tests use disposable accounts and databases. Run the commands below from the project root.
+
+~~~sh
+python -m pip install -r requirements-dev.txt
+python -m pytest -q
+python scripts/check_setup.py
+python scripts/build_release.py
+~~~
+
+- Chromium at 1440 × 960 and 390 × 844 covered the Companion, three-day menu preview, a manual fridge selection, menu comparison, the calendar, pattern review, system checks, command search, editing a logged meal, changing themes and recording activity. A second mobile run scheduled meals, created a test account, unlocked an encrypted diary while offline and confirmed that a queued entry synced after reconnection.
+- Tests cover occupied meal slots and rollback, price limits, preference filters, mismatched original diary entries, partial activity updates, cross-account isolation, one-time recovery, revoked sessions, backup recovery with the correct key and rejection of incorrect keys. They also cover low-margin classifier scores and explicit cloud selection for fridge photos.
+- See [Indian dish evaluation](INDIAN-DISHES.md) for the sample, performance and limitations. The stored coefficients reproduced the reported scores. A separate single-photo check passed through image decoding, the frozen ViT and the new classifier. The existing CLIP model was not re-evaluated in this release.
+- The Gemini tests use substitutes and a missing-credential case. The end-to-end sample request in Companion lets an owner check the deployed key without sharing a personal diary.
+
+## Earlier Studio 7 verification
 
 The automated suite passed 228 tests. Ruff found no outstanding issues. To repeat the tests in a project environment, run
 

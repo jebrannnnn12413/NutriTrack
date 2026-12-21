@@ -71,7 +71,7 @@ class GeminiClient(LLMClient):
             raise LLMError("not_installed", USER_MESSAGES["not_installed"]) from error
         self.model = model
         self._types = types
-        self._client = genai.Client(api_key=api_key)
+        self._client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=30000))
 
     def generate(self, system_instruction, prompt):
         """Send one prompt and return the answer text."""

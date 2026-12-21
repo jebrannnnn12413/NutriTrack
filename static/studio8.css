@@ -1,0 +1,543 @@
+:root[data-palette="iris"] {
+  --lime: #e1d2ff;
+  --forest: #2e2050;
+  --accent: #714ea9;
+}
+:root[data-palette="lagoon"] {
+  --lime: #a3f5e0;
+  --forest: #093744;
+  --accent: #0b7184;
+}
+[data-palette="iris"] .rail,
+[data-palette="lagoon"] .rail {
+  background: var(--forest);
+}
+[data-palette="iris"] .daily {
+  background: linear-gradient(116deg, #f2eeff, #d3c0ff);
+}
+[data-palette="lagoon"] .daily {
+  background: linear-gradient(116deg, #e5fff8, #98edf0);
+}
+[data-palette="iris"] .primary,
+[data-palette="lagoon"] .primary {
+  background: var(--forest);
+  color: #fff;
+}
+.rail {
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.railTools {
+  gap: 5px;
+}
+.coachStrip,
+.buttons8,
+.tool8,
+.checkRow,
+.pick8,
+.dateList8,
+.tiny8,
+.cluster8 .row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.coachStrip {
+  margin: 0 0 var(--gap);
+  border: 1px solid var(--line);
+  background: var(--panel8);
+  border-radius: 19px;
+  padding: 13px 18px;
+  box-shadow: 0 3px 16px #15352704;
+}
+.coachStrip p,
+.pulse8 p {
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 3px 0 0;
+}
+.coachStrip button {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: 13px;
+}
+.coachMark,
+.intro8 span,
+.tool8 > i {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 15px;
+  color: #153e31;
+  background: var(--lime);
+}
+.coachMark {
+  background: var(--forest);
+  color: var(--lime);
+}
+.coachMark svg,
+.tool8 i svg {
+  width: 21px;
+  height: 21px;
+}
+.coachHero,
+.intro8 {
+  background: #13392f;
+  color: white;
+  border-radius: 26px;
+  position: relative;
+  isolation: isolate;
+  margin-bottom: var(--gap);
+  padding: clamp(24px, 3vw, 46px);
+  overflow: hidden;
+}
+.coachHero:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 50%;
+  background: url(/static/hero.webp) center 48% / cover;
+  z-index: -2;
+}
+.coachHero:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(101deg, #102d28 0%, #164936 49%, transparent 78%);
+}
+.coachHero > div {
+  max-width: 58%;
+}
+.tiny8 {
+  letter-spacing: 0.16em;
+  font-weight: 800;
+  font-size: 11px;
+  color: var(--lime);
+  gap: 7px;
+}
+.tiny8 svg {
+  width: 17px;
+}
+.coachHero h2 {
+  font-size: clamp(28px, 2.6vw, 40px);
+  line-height: 1.2;
+  margin: 16px 0 10px;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+  color: white;
+}
+.coachHero p,
+.intro8 p {
+  font-size: 15px;
+  color: #e4f5e7;
+  line-height: 1.5;
+  margin: 5px 0;
+}
+.coachHero .buttons8 {
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+.coachHero .primary {
+  background: var(--lime);
+  color: #122f29;
+}
+.coachHero .outline {
+  background: #153a34b8;
+  color: white;
+  border-color: #fff5;
+}
+.tools8 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 0 var(--gap);
+}
+:root {
+  --panel8: #fff;
+}
+[data-theme="dark"] {
+  --panel8: #162d26;
+}
+.tool8,
+.cluster8,
+.optionDay,
+.plateChoice {
+  background: var(--panel8);
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  padding: 18px;
+  text-align: left;
+  color: var(--ink);
+}
+.tool8 {
+  justify-content: flex-start;
+  min-height: 102px;
+  transition:
+    transform 0.18s,
+    box-shadow 0.18s;
+}
+.tool8:hover {
+  box-shadow: 0 6px 24px #123e3214;
+  transform: translateY(-2px);
+  border-color: #86ae98;
+}
+.tool8 > svg {
+  margin-left: auto;
+  width: 15px;
+  flex-shrink: 0;
+  opacity: 0.6;
+}
+.tool8 span {
+  display: grid;
+  gap: 5px;
+}
+.tool8 small,
+.checkRow span,
+.pick8 small,
+.pulse8 small,
+.cluster8 small {
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--muted);
+  font-size: 12px;
+}
+.tool8:nth-child(4n + 2) > i {
+  background: #d7f1ff;
+  color: #245174;
+}
+.tool8:nth-child(4n + 3) > i {
+  background: #ffeac7;
+  color: #834d15;
+}
+.tool8:nth-child(4n) > i {
+  background: #e6ddff;
+  color: #614995;
+}
+.week8,
+#cal8 {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin: 18px 0;
+  text-align: center;
+}
+.week8 button,
+#cal8 button {
+  display: grid;
+  place-items: center;
+  gap: 5px;
+  color: var(--ink);
+  background: var(--wash);
+  padding: 10px 0;
+  border-radius: 12px;
+}
+.week8 button > div {
+  width: 16px;
+  height: 75px;
+  border-radius: 8px;
+  background: #89ba9930;
+  display: flex;
+  align-items: end;
+}
+.week8 i,
+.bar8 i {
+  display: block;
+  width: 100%;
+  border-radius: inherit;
+  background: #2d9e76;
+}
+#cal8 button {
+  min-height: 60px;
+  font-size: 14px;
+}
+#cal8 .has8 {
+  background: #70c79530;
+}
+#cal8 .chosen8,
+.week8 button:hover,
+#cal8 button:hover {
+  background: var(--lime);
+  color: #182a24;
+}
+#cal8 small {
+  font-weight: 500;
+  font-size: 11px;
+  color: inherit;
+}
+#hits8 {
+  max-height: 48dvh;
+  overflow: auto;
+  margin-top: 12px;
+}
+.findRow,
+.dateList8 button {
+  width: 100%;
+  justify-content: flex-start;
+  border-radius: 12px;
+  padding: 12px;
+  background: transparent;
+  color: var(--ink);
+}
+.findRow:hover,
+.dateList8 button {
+  background: var(--wash);
+}
+.dateList8 {
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+.dateList8 button {
+  width: auto;
+  font-size: 12px;
+}
+.cluster8,
+.plateChoice,
+.optionDay {
+  margin: 14px 0;
+}
+.pick8 {
+  padding: 14px 0 5px;
+  margin-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.pick8 > div {
+  display: grid;
+  gap: 3px;
+  flex: 1;
+}
+.pick8 input {
+  width: 17px;
+  height: 17px;
+  accent-color: #197552;
+}
+.pick8 button {
+  font-size: 12px;
+  padding: 8px;
+}
+.bar8 {
+  background: var(--line);
+  height: 8px;
+  border-radius: 10px;
+}
+.bar8 i {
+  height: 100%;
+}
+.checkRow {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding: 11px 0;
+}
+.checkRow span {
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+.newVersion:after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: #ed9835;
+  border-radius: 50%;
+}
+.shimmer8 {
+  border-radius: 16px;
+  margin: 20px 0;
+  height: 160px;
+  background: linear-gradient(100deg, var(--wash), var(--line), var(--wash));
+  background-size: 200% 100%;
+  animation: load8 1.2s infinite;
+}
+@keyframes load8 {
+  to {
+    background-position: 200% 0;
+  }
+}
+#status8 p,
+#study8 p,
+#menuResults p {
+  line-height: 1.6;
+  margin: 12px 0;
+}
+#status8 .full,
+#dining8 .full,
+#activity8 .full {
+  margin-top: 12px;
+}
+.settingsTools {
+  flex-wrap: wrap;
+}
+.intro8 h3 {
+  color: white;
+  font-size: 24px;
+  margin: 18px 0 6px;
+}
+#dining8 textarea {
+  width: 100%;
+  min-height: 110px;
+}
+[data-theme="dark"] .coachHero .outline {
+  color: white;
+}
+[data-theme="dark"] .tool8,
+[data-theme="dark"] #cal8 button:not(.chosen8),
+[data-theme="dark"] .pick8,
+[data-theme="dark"] .checkRow,
+[data-theme="dark"] .week8 button {
+  color: #edfdf5;
+}
+[data-theme="dark"] .week8 button:hover {
+  color: #123e32;
+}
+@media (min-width: 1480px) {
+  .tools8 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1200px) {
+  .tools8 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 740px) {
+  .coachStrip {
+    padding: 12px;
+    gap: 10px;
+  }
+  .coachMark {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+  }
+  .coachStrip p {
+    font-size: 12px;
+  }
+  .coachStrip button {
+    font-size: 0 !important;
+    padding: 8px;
+    gap: 0;
+  }
+  .coachHero > div {
+    max-width: 100%;
+  }
+  .coachHero:before {
+    width: 100%;
+  }
+  .coachHero:after {
+    background: linear-gradient(99deg, #0a302afc, #143d31d9 65%, #132f2544);
+  }
+  .coachHero .buttons8 {
+    gap: 7px;
+  }
+  .buttons8 button {
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+  .tools8 {
+    gap: 9px;
+  }
+  .tool8 {
+    display: grid;
+    gap: 11px;
+    align-content: start;
+    padding: 14px;
+    border-radius: 17px;
+  }
+  .tool8 > svg {
+    display: none;
+  }
+  .tool8 small {
+    font-size: 11px;
+  }
+  .tool8 > i {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+  }
+  .tool8 b {
+    font-size: 13px;
+  }
+  .week8 button b {
+    font-size: 10px;
+  }
+  .week8 {
+    gap: 3px;
+  }
+  .week8 button small {
+    font-size: 10px;
+  }
+  #cal8 {
+    gap: 3px;
+  }
+  #cal8 button {
+    padding: 6px 0;
+    font-size: 13px;
+    min-height: 54px;
+  }
+  #cal8 small {
+    font-size: 9px;
+  }
+  .optionDay,
+  .plateChoice {
+    padding: 11px;
+  }
+  .optionDay .row {
+    flex-wrap: wrap;
+  }
+  .pick8 {
+    gap: 6px;
+    word-break: normal;
+  }
+  .pick8 button {
+    min-width: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shimmer8 {
+    animation: none;
+  }
+  .tool8 {
+    transition: none;
+  }
+}
+.coachHero:before {
+  width: 56%;
+}
+.coachHero:after {
+  background: linear-gradient(96deg, #102d28 0%, #164936 46%, transparent 78%);
+}
+#secret8 {
+  font: 15px monospace;
+  user-select: all;
+  overflow-wrap: anywhere;
+  margin-top: 14px;
+}
+[aria-label="Quick actions"] {
+  flex-shrink: 0;
+}
+@media (max-width: 740px) {
+  .coachHero:before {
+    width: 100%;
+  }
+  .coachHero:after {
+    background: linear-gradient(99deg, #0a302aff, #143d31dc 64%, #132f2544);
+  }
+  .quick input {
+    min-width: 0;
+  }
+}
+@media (max-width: 540px) {
+  .settingsTools button {
+    font-size: 12px;
+    min-width: 0;
+    padding: 9px;
+  }
+}
+@media print {
+  .coachStrip,
+  .tools8 {
+    display: none;
+  }
+}

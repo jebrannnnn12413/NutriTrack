@@ -458,7 +458,23 @@ def reply(data, context):
         for m in data.get("history", [])[-6:]
         if isinstance(m, dict) and m.get("role") in ("assistant", "user") and "content" in m
     ]
-    local = prepare(question.lower(), history, context, data.get("semantic") is True)
+    normalized = question.lower()
+    if re.search(r"(?:kitna|kitni|कितना|कितनी|कितने)", normalized) and re.search(
+        r"\b(?:aaj|maine|mera|mera|meri)\b|आज|मैंने", normalized
+    ):
+        if not re.search(r"medicine|pregnan|symptom|insulin|diabet|बीमार|दवा", normalized):
+            for phrase, english in (
+                ("प्रोटीन", "protein"),
+                ("कैलोरी", "calories"),
+                ("पानी", "water"),
+                ("aaj", "today"),
+                ("आज", "today"),
+                ("maine", "my"),
+                ("मैंने", "my"),
+            ):
+                normalized = normalized.replace(phrase, english)
+            normalized = "my diary today " + normalized
+    local = prepare(normalized, history, context, data.get("semantic") is True)
     facts, hits = local.pop("facts"), local.pop("hits")
     blocked = local.pop("blocked")
     local.update(provider="local", model="", fallback="", cited=False)

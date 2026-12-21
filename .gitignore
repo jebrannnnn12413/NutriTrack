@@ -55,3 +55,5 @@ data/exports/
 *.zip
 *.bundle
 plate-feedback.json
+*.ntbackup
+*.partial
