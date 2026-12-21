@@ -652,28 +652,6 @@ textarea:focus {
 .bot {
   background: #123e32;
 }
-.poster {
-  background:
-    radial-gradient(ellipse at top right, #234e3e, transparent 60%), #102f26;
-  color: white;
-}
-.poster:before {
-  width: 90%;
-  height: auto;
-  aspect-ratio: 1;
-  inset: auto -8% -16% auto;
-  border-radius: 50%;
-  background: url(bowl.webp) center 44%/106.7% auto;
-  box-shadow: -12px 14px 50px #0005;
-}
-.pitch {
-  color: var(--lime);
-  font-size: clamp(54px, 5.6vw, 90px);
-  letter-spacing: -0.065em;
-}
-.signin .logo {
-  color: #182f25;
-}
 .recipeGrid,
 .planGrid,
 .scoreRow {
@@ -1209,9 +1187,6 @@ textarea:focus {
   }
   .datebar {
     margin-right: 0;
-  }
-  .cover {
-    background: linear-gradient(155deg, #e1f6ae, #ffffff 65%);
   }
   .dayReview {
     margin-top: 17px;

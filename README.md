@@ -2,7 +2,7 @@
 
 Plan the next meal from what you’ve already eaten, what’s in your fridge and what you want to spend. NutriTrack combines a food diary, meal planner and nutrition assistant. Python and SQLite run on your computer.
 
-![Daily companion with a sample diary](docs/images/companion.png)
+![NutriTrack welcome page with a sample meal](docs/images/login.png)
 
 **Already connected to Git?** Stop Studio with Ctrl+C, double-click **Update-NutriTrack.bat**, then **Start-NutriTrack.bat**. Keep your current folder. The first launch after this update may need internet for Python dependencies.
 
@@ -21,7 +21,7 @@ cd NutriTrack
 4. Open **Eating patterns** after 14 logged days. The app groups similar days, highlights unusual totals and compares predictions against later observations. **Diary calendar** opens the entries behind a date. **Movement & sleep** accepts manual entries or a CSV with the header `date,steps,minutes,sleep` and dates in YYYY-MM-DD format. Sleep is in hours. Activity does not change calorie goals.
 5. Press **Ctrl+K** to find a tool. Choose **Personalise** for colours and Overview widgets. **System checks** tests the database, lists optional packages, checks for app updates and can send a sample chat request to Gemini.
 
-[Overview](docs/images/dashboard.png) · [Mobile companion](docs/images/companion-mobile.png) · [Three-day meal preview](docs/images/menu-preview.png)
+[Daily companion](docs/images/companion.png) · [Overview](docs/images/dashboard.png) · [Mobile companion](docs/images/companion-mobile.png) · [Three-day meal preview](docs/images/menu-preview.png)
 
 ## Git setup and updates
 
@@ -68,7 +68,7 @@ The [Studio 7 technical report](docs/NutriTrack_7.0_Technical_Report.pdf) covers
 
 1. Open the cloned repository. If you downloaded a ZIP instead, extract the whole archive to a writable folder. Git updates require a connected checkout.
 2. Open NutriTrack and double-click **Start-NutriTrack.bat**. Keep the terminal open. Setup installs Python packages into a project environment on the first run. The app opens at [127.0.0.1 on port 8501](http://127.0.0.1:8501). Stop it with Ctrl+C.
-3. Choose **Explore demo** to see sample charts immediately. Use **New here? Create an account** to keep a personal diary. The demo is a separate temporary account. Sign out to delete it and its records.
+3. On the welcome page, try the sample meal arrows and change the portion under **How it works**. Select **Explore demo** for the full sample dashboard. Use **Create an account** for your own diary or **Sign in** to return. The demo is a separate temporary account. Sign out to delete it and its records.
 4. Run the full launcher and try a scan and Deep search while online. The first use fetches pretrained model files, roughly 560 MiB combined, in addition to the Python packages. Subsequent runs reuse the cache. The small Indian classification head is included. The pretrained model files download separately.
 
 **Need a quick start?** Double-click **Start-Lite.bat** to skip installing optional vision and semantic-search packages. Lite includes manual plate editing, voice and text entry, the diary, 7,785 offline USDA records, chat and forecasting. Use the full launcher later in the same folder.
@@ -143,6 +143,6 @@ Local search and chat work without sending questions to an external provider. If
 - 39 original foods plus 12 regional recipe estimates seed a new account. Edit the values for your preparation. Recipes and food labels vary. The separate offline catalogue contains 7,785 records with energy and macronutrients from [USDA FoodData Central SR Legacy, April 2018](https://fdc.nal.usda.gov/download-datasets/). Each entry has an FDC ID. Missing optional values remain unknown. This historical snapshot does not track current packaged products.
 - To reproduce data/usda.csv, download the [SR Legacy CSV archive](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip) and run `python scripts/build_food_index.py path/to/archive.zip`.
 - The 74 notes include the original handbook and new explanations and project guides. The records include their source or identify a local guide. These are educational tools. Ask a qualified professional about medical conditions or a prescribed diet.
-- Pretrained models are [Food-101 ViT](https://huggingface.co/nateraw/vit-base-food101), [CLIP via Xenova ONNX](https://huggingface.co/Xenova/clip-vit-base-patch32) and [MiniLM](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2). Food artwork is illustrative. Licences for locally bundled Lucide, Plus Jakarta Sans and Chart.js are in static/LICENSES.txt.
+- Pretrained models are [Food-101 ViT](https://huggingface.co/nateraw/vit-base-food101), [CLIP via Xenova ONNX](https://huggingface.co/Xenova/clip-vit-base-patch32) and [MiniLM](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2). Food artwork is illustrative. Licences for locally bundled Fraunces, Lucide, Plus Jakarta Sans and Chart.js are in static/LICENSES.txt.
 
 See the [API guide](docs/API.md), [verification](docs/VERIFICATION.md) for tests and [deployment](docs/DEPLOYMENT.md) for running locally or in Docker.

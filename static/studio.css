@@ -838,54 +838,6 @@ th {
   padding: 13px 22px;
   box-shadow: 0 4px 20px #0002;
 }
-.cover {
-  display: grid;
-  min-height: 100dvh;
-  grid-template-columns: 1fr 1fr;
-  background: white;
-  padding: 20px;
-}
-.poster {
-  border-radius: 32px;
-  background: #ffe0c6 url(hero.webp) 85% bottom/auto 66% no-repeat;
-  padding: 6% 8%;
-  position: relative;
-  overflow: hidden;
-}
-.poster:before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(#ffe0c6 34%, transparent 45%);
-}
-.poster > * {
-  position: relative;
-}
-.pitch {
-  font-size: clamp(54px, 6.2vw, 99px);
-  letter-spacing: -0.07em;
-  line-height: 1.02;
-  margin-top: 7%;
-  font-weight: 800;
-}
-.signin {
-  display: grid;
-  place-items: center;
-  padding: 28px;
-}
-.signin > div {
-  width: min(100%, 380px);
-}
-.signin .logo {
-  display: none;
-}
-.signin p {
-  margin: 10px 0 25px;
-}
-.signin small {
-  text-align: center;
-  margin: 12px 0 0;
-}
 @media (max-width: 1140px) {
   .shell {
     width: 94%;
@@ -946,21 +898,6 @@ th {
   }
   .shell {
     width: 92%;
-  }
-  .poster {
-    display: none;
-  }
-  .cover {
-    display: block;
-    background: linear-gradient(#ffe3d0, #fff 58%);
-    padding: 0;
-  }
-  .signin .logo {
-    display: flex;
-    margin-bottom: 42px;
-  }
-  .signin {
-    padding-top: 10dvh;
   }
 }
 @media (max-width: 600px) {
@@ -1075,9 +1012,6 @@ th {
   .actions input,
   .actions select {
     flex: 1;
-  }
-  .cover .signin {
-    padding-top: 7vh;
   }
 }
 @media (max-width: 600px) {

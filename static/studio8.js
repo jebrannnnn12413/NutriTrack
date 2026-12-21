@@ -235,20 +235,7 @@ function intro8() {
  ${btn("start8", "Log my first meal", "plus", "primary full")}${btn("settings", "Set my goals", "target", "outline full")}${btn("close", "Explore on my own", "arrow-right", "link full")}`,
   );
 }
-function recover8() {
-  dialog(
-    "Reset your password",
-    `<form id="restore8">${field("username", "Username")}${field("code", "One-time recovery code", "", "password")}${field("password", "New password", "", "password")}${field("confirm", "Confirm password", "", "password")}${submit("Reset password")}</form>`,
-  );
-  onSubmit("#restore8", async (d) => {
-    const result = await api("access", { mode: "recover", ...d });
-    closeDialog();
-    login();
-    notify(result.message);
-  });
-}
 const actions8 = {
-  recover8,
   adapt: planner8,
   calendar8: () => calendar8(),
   dining: dining8,

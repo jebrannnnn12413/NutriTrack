@@ -8,11 +8,13 @@ const base = [
   "/static/icon192.png",
   "/static/icon512.png",
   "/static/jakarta.woff2",
+  "/static/fraunces-italic.woff2",
   "/static/hero.webp",
   "/static/meals.webp",
   "/static/bowl.webp",
 ];
 for (const name of [
+  "welcome",
   "companion",
   "studio8",
   "app",
@@ -26,9 +28,9 @@ for (const name of [
   "plate",
   "lab",
 ])
-  base.push("/static/" + name + ".js?v=80");
-for (const name of ["studio8", "studio", "theme", "kitchen", "plus"])
-  base.push("/static/" + name + ".css?v=80");
+  base.push("/static/" + name + ".js?v=81");
+for (const name of ["welcome", "studio8", "studio", "theme", "kitchen", "plus"])
+  base.push("/static/" + name + ".css?v=81");
 self.addEventListener("install", (e) =>
   e.waitUntil(
     caches

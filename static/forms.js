@@ -558,15 +558,9 @@ document.addEventListener("click", async (e) => {
   const v = b.dataset.val;
   try {
     switch (b.dataset.action) {
-      case "switch":
-        login(!!v);
-        break;
-      case "demo":
-        await access("demo");
-        break;
       case "logout":
         await api("logout", {});
-        login();
+        showSignedOut();
         break;
       case "go":
         view = v;

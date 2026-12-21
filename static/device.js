@@ -183,7 +183,12 @@ async function flushQueue() {
 }
 function offlineStart(error) {
   if (!localStorage.getItem(vaultName)) {
-    notify("Server unavailable. Reconnect to NutriTrack.");
+    showSignedOut();
+    const status = document.createElement("div");
+    status.className = "nt-connection";
+    status.setAttribute("role", "status");
+    status.innerHTML = `<span>Studio is offline. Start the local server to sign in or use the demo.</span>${btn("retry", "Reconnect", "refresh-cw")}`;
+    $("#welcome").prepend(status);
     return;
   }
   $("#workspace").hidden = true;

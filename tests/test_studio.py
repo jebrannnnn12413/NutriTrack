@@ -38,6 +38,33 @@ def ask(client, question, previous=None):
     return result.json
 
 
+def test_public_welcome_assets_do_not_create_an_account(client):
+    from html.parser import HTMLParser
+
+    class WelcomeAssets(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.urls = []
+
+        def handle_starttag(self, tag, attrs):
+            if tag in ("link", "script", "img"):
+                target = "href" if tag == "link" else "src"
+                url = dict(attrs).get(target)
+                if url:
+                    self.urls.append(url)
+
+    parser = WelcomeAssets()
+    parser.feed(client.get("/").get_data(as_text=True))
+    assert any("/welcome.js" in url for url in parser.urls)
+    assert any("/welcome.css" in url for url in parser.urls)
+    for url in [*parser.urls, "/static/fraunces-italic.woff2", "/static/bowl.webp"]:
+        assert url.startswith("/static/")
+        with client.get(url) as response:
+            assert response.status_code == 200, url
+    assert client.get("/api/state").json == {"signed_out": True}
+    assert models.count_users() == 0
+
+
 def test_access_control(client):
     assert client.get("/api/state").json == {"signed_out": True}
     assert client.get("/api/ideas").status_code == 401

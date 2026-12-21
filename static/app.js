@@ -98,14 +98,14 @@ async function api(path, body) {
         },
   );
   if (res.status === 401) {
-    login();
+    showSignedOut();
     throw Error("Please sign in.");
   }
   const data = await res.json();
   if (!res.ok) throw Error(data.error || "Request failed.");
   return data;
 }
-function login(register = false) {
+function showSignedOut() {
   if (state?.profile) {
     try {
       sessionStorage.removeItem(modeKey());
@@ -129,51 +129,16 @@ function login(register = false) {
   $("#account").hidden = false;
   $("#question").reset();
   $("#messages").replaceChildren();
-  $("#account").innerHTML =
-    `<section class="cover"><div class="poster">${logo}<div class="pitch">Eat well.<br>Know more.</div></div><div class="signin"><div>${logo}<h1>${register ? "Create your account" : "Welcome back"}</h1><p>${register ? "Start a personal food diary." : "Sign in to your nutrition dashboard."}</p>
- <form id="access">${register ? '<label>First name<input name="display_name" maxlength="30" autocomplete="given-name"></label>' : ""}
- <label>Username<input name="username" required autocomplete="username" placeholder="Your username"></label>
- <label>Password<input name="password" type="password" required autocomplete="${register ? "new" : "current"}-password" placeholder="${register ? "8+ characters with letters and numbers" : "Your password"}"></label>
- ${register ? '<label>Confirm password<input name="confirm" type="password" required autocomplete="new-password"></label>' : ""}
- <button class="primary">${register ? "Create account" : "Sign in"} ${icon("arrow-right")}</button></form>
- ${register ? "" : btn("recover8", "Use a recovery code", "key-round", "link full")}
- ${btn("demo", "Explore demo", "play", "outline full")}<small>Demo meals are fictional. Use your account to save your own log.</small>
- ${btn("switch", register ? "Already registered? Sign in" : "New here? Create an account", "", "link full", register ? "" : "yes")}</div></div></section>`;
-  $("#access").onsubmit = (e) => {
-    e.preventDefault();
-    access(
-      register ? "register" : "login",
-      Object.fromEntries(new FormData(e.target)),
-    );
-  };
-  paint();
-}
-async function access(mode, fields = {}) {
-  $("#account")
-    .querySelectorAll("button")
-    .forEach((b) => (b.disabled = true));
-  const active = $('#account [data-action="demo"]');
-  if (mode === "demo") active.textContent = "Preparing your demo…";
-  try {
-    await api("access", { mode, ...fields });
-    await sync();
-    if (mode === "register") intro8();
-  } catch (e) {
-    notify(e.message);
-  } finally {
-    if (active) active.textContent = "Explore demo";
-    $("#account")
-      .querySelectorAll("button")
-      .forEach((b) => (b.disabled = false));
-  }
+  showWelcome();
 }
 async function sync() {
   state = await api("state");
   if (state.signed_out) {
-    login();
+    showSignedOut();
     return;
   }
   if (!day) {
+    scrollTo(0, 0);
     restoreMode();
     checkOnOpen();
   }
